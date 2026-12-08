@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đấu Trường Sử Học — Kiểm Tra Trắc Nghiệm Lịch Sử Lớp 6 – 12</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Cormorant Garamond', 'serif'],
+            serifEpic: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            parchment: {
+              50: '#fcf9f2',
+              100: '#f7f0e1',
+              200: '#eee0c4',
+              300: '#dfc89e',
+              400: '#cca870',
+              500: '#b88b4a',
+              700: '#785324',
+              800: '#563918',
+              900: '#38240e',
+            },
+            vermilion: {
+              500: '#c83e2b',
+              600: '#a62c1c',
+              700: '#851f12',
+              800: '#63150b',
+              900: '#420c06',
+            },
+            bronze: {
+              400: '#e2b857',
+              500: '#c9972c',
+              600: '#a37519',
+              700: '#7a550e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Nền giấy dó cổ điển kết hợp hoa văn trống đồng Đông Sơn tinh xảo */
+    body {
+      background-color: #f6efe0;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(201, 151, 44, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(166, 44, 28, 0.12), transparent 45%),
+        repeating-linear-gradient(0deg, rgba(120, 83, 36, 0.03) 0px, rgba(120, 83, 36, 0.03) 1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(90deg, rgba(120, 83, 36, 0.03) 0px, rgba(120, 83, 36, 0.03) 1px, transparent 1px, transparent 28px);
+      color: #2b1a0c;
+    }
+
+    /* Họa tiết viền cổ điển kiểu khánh đồng / khung chiếu chỉ */
+    .epic-scroll-card {
+      background: linear-gradient(165deg, #fffdf8 0%, #f9f1df 55%, #f3e5c8 100%);
+      border: 2px solid #c9972c;
+      box-shadow:
+        0 20px 45px -15px rgba(56, 36, 14, 0.28),
+        inset 0 0 0 4px rgba(255, 252, 244, 0.85),
+        inset 0 0 0 5px rgba(201, 151, 44, 0.35);
+    }
+
+    .epic-header-banner {
+      background: linear-gradient(135deg, #420c06 0%, #7a1c10 48%, #38240e 100%);
+      border-bottom: 3px solid #d4a438;
+    }
+
+    /* Ấn triện đỏ son phong cách Khoa Bảng cổ điển */
+    .imperial-seal {
+      border: 2px solid #991b1b;
+      color: #991b1b;
+      box-shadow: inset 0 0 0 1px rgba(153, 27, 27, 0.35);
+      transform: rotate(-2deg);
+    }
+
+    /* Hiệu ứng lật/trượt slide câu hỏi mượt mà */
+    @keyframes parchmentFlipIn {
+      0% {
+        opacity: 0;
+        transform: perspective(900px) rotateY(-6deg) translateY(14px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(900px) rotateY(0deg) translateY(0) scale(1);
+      }
+    }
+
+    .slide-flip-enter {
+      animation: parchmentFlipIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hiệu ứng rung cảnh báo khi đồng hồ dưới 5 giây */
+    @keyframes urgentShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-3px); }
+      40% { transform: translateX(3px); }
+      60% { transform: translateX(-2px); }
+      80% { transform: translateX(2px); }
+    }
+
+    .timer-urgent {
+      animation: urgentShake 0.4s ease-in-out infinite;
+    }
+
+    /* Hiệu ứng hạt bụi vàng bay nhẹ trong không gian sử thi */
+    @keyframes floatDust {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.75;
+      }
+      75% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-110px) translateX(24px) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .gold-dust {
+      position: fixed;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #f6d57f 0%, #c9972c 70%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+      animation: floatDust linear infinite;
+    }
+
+    /* Chế độ trình chiếu toàn màn hình cho lớp học */
+    .presentation-mode #top-nav-bar {
+      display: none !important;
+    }
+
+    .presentation-mode #exam-stage-wrapper {
+      max-width: 74rem;
+      padding-top: 1.5rem;
+    }
+
+    .presentation-mode .exam-question-title {
+      font-size: clamp(1.35rem, 2.5vw, 2rem);
+      line-height: 1.45;
+    }
+
+    /* Thanh cuộn cổ điển */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(201, 151, 44, 0.1);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(163, 117, 25, 0.5);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(133, 31, 18, 0.75);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-amber-300 selection:text-red-950 relative overflow-x-hidden">
+  <!-- Lớp hạt bụi vàng trang trí nền -->
+  <div id="dust-layer" aria-hidden="true"></div>
+
+  <!-- Khung thông báo Toast -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Thanh điều hướng đầu trang phong cách Hoàng Gia / Trống Đồng -->
+  <header id="top-nav-bar" class="epic-header-banner text-parchment-50 sticky top-0 z-30 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Biểu tượng Trống Đồng Đông Sơn cách điệu SVG -->
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-800 p-0.5 shadow-lg shrink-0">
+          <div class="w-full h-full rounded-full bg-vermilion-900 flex items-center justify-center">
+            <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9.5" />
+              <circle cx="12" cy="12" r="5.5" stroke-dasharray="2 2" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" />
+              <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" />
+            </svg>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-base sm:text-xl font-extrabold tracking-wide text-amber-200 truncate">
+              ĐẤU TRƯỜNG SỬ HỌC
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-400/40">
+              LỚP 6 – LỚP 12
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-amber-100/80 truncate">
+            Phòng Thi Trắc Nghiệm Nghiêm Ngặt • 15 Giây / Câu • Giám Sát Trực Tuyến
+          </p>
+        </div>
+      </div>
+
+      <!-- Các nút điều hướng chế độ -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="sync-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-black/30 text-amber-200 border border-amber-400/30">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="sync-text">Đang kết nối...</span>
+        </span>
+
+        <button id="btn-presentation" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 transition cursor-pointer" title="Chế độ trình chiếu toàn màn hình">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+          </svg>
+          <span class="hidden md:inline">Trình chiếu</span>
+        </button>
+
+        <button id="btn-open-admin-login" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-red-950 shadow-md transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+          <span>Khu Vực Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MÀN HÌNH 1: CỔNG ĐĂNG NHẬP THÍ SINH & GIỚI THIỆU QUY CHẾ PHÒNG THI
+       ========================================================================= -->
+  <section id="view-lobby" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="epic-scroll-card rounded-3xl p-6 sm:p-10 space-y-8 relative overflow-hidden">
+      <!-- Hoa văn trống đồng chìm góc phải -->
+      <svg class="w-64 h-64 text-amber-600/10 absolute -right-12 -top-12 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="50" cy="50" r="46" />
+        <circle cx="50" cy="50" r="36" stroke-dasharray="3 2" />
+        <circle cx="50" cy="50" r="24" />
+        <circle cx="50" cy="50" r="10" />
+        <path d="M50 4v92M4 50h92M17 17l66 66M83 17L17 83" />
+      </svg>
+
+      <!-- Tiêu đề chiếu chỉ -->
+      <div class="text-center space-y-3 max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-vermilion-800 text-amber-200 text-xs font-extrabold tracking-widest uppercase shadow">
+          <span>✦ KHOA BẢNG SỬ HỌC VIỆT NAM & THẾ GIỚI ✦</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-4xl font-black text-vermilion-900 leading-tight">
+          ĐẤU TRƯỜNG SỬ HỌC<br />
+          <span class="text-lg sm:text-2xl text-parchment-800">KIỂM TRA KIẾN THỨC LỊCH SỬ LỚP 6 – 12</span>
+        </h2>
+        <p class="text-sm sm:text-base text-parchment-800/90 leading-relaxed">
+          Hệ thống sát hạch kiến thức tổng hợp từ cổ đại đến hiện đại. Mỗi câu hỏi chỉ có <strong class="text-vermilion-700">15 giây</strong> suy nghĩ và chốt đáp án; hết giờ tự động chuyển câu tiếp theo và gửi trực tiếp kết quả về cho Giám thị (Admin).
+        </p>
+      </div>
+
+      <!-- Bảng quy chế phòng thi -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="rounded-2xl bg-amber-50/90 border border-amber-300/80 p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-vermilion-700 text-amber-200 font-black flex items-center justify-center shrink-0 text-sm">15s</div>
+          <div>
+            <h3 class="text-sm font-extrabold text-vermilion-900">Tự động đếm ngược</h3>
+            <p class="text-xs text-parchment-800 mt-0.5">Hết 15 giây hệ thống tự khóa câu hỏi (0 điểm) và chuyển ngay sang câu kế tiếp.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-amber-50/90 border border-amber-300/80 p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-700 text-amber-100 font-black flex items-center justify-center shrink-0 text-sm">🔒</div>
+          <div>
+            <h3 class="text-sm font-extrabold text-vermilion-900">Bảo mật đáp án</h3>
+            <p class="text-xs text-parchment-800 mt-0.5">Không hiển thị đáp án đúng trong suốt quá trình làm bài để đảm bảo công bằng.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-amber-50/90 border border-amber-300/80 p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-parchment-800 text-amber-200 font-black flex items-center justify-center shrink-0 text-sm">📜</div>
+          <div>
+            <h3 class="text-sm font-extrabold text-vermilion-900">Báo cáo Giám thị</h3>
+            <p class="text-xs text-parchment-800 mt-0.5">Toàn bộ điểm số, thời gian làm bài và từng lựa chọn được lưu gửi tới Admin.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form ghi danh thí sinh -->
+      <form id="student-entry-form" class="bg-white/80 rounded-2xl border-2 border-amber-400/70 p-5 sm:p-7 space-y-5 shadow-inner">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-3">
+          <h3 class="font-display text-lg font-extrabold text-vermilion-900">
+            Ghi Danh Thí Sinh Vào Phòng Thi
+          </h3>
+          <span id="lobby-config-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+            Cấu hình hiện tại: 30 câu • Tất cả Lớp 6–12
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-6">
+            <label for="input-student-name" class="block text-xs font-extrabold uppercase tracking-wider text-parchment-800 mb-1.5">
+              Họ và tên thí sinh <span class="text-vermilion-600">*</span>
+            </label>
+            <input id="input-student-name" type="text" required maxlength="60" placeholder="Ví dụ: Nguyễn Văn An" class="w-full rounded-xl border-2 border-amber-300 bg-parchment-50 px-4 py-3 text-base font-semibold text-parchment-900 placeholder:text-parchment-700/45 focus:outline-none focus:border-vermilion-600 focus:ring-2 focus:ring-vermilion-500/20" />
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="input-student-class" class="block text-xs font-extrabold uppercase tracking-wider text-parchment-800 mb-1.5">
+              Lớp / Đơn vị
+            </label>
+            <input id="input-student-class" type="text" maxlength="30" placeholder="VD: 11A1" class="w-full rounded-xl border-2 border-amber-300 bg-parchment-50 px-4 py-3 text-base font-semibold text-parchment-900 placeholder:text-parchment-700/45 focus:outline-none focus:border-vermilion-600" />
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="select-student-count" class="block text-xs font-extrabold uppercase tracking-wider text-parchment-800 mb-1.5">
+              Gói đề thi
+            </label>
+            <select id="select-student-count" class="w-full rounded-xl border-2 border-amber-300 bg-parchment-50 px-3 py-3 text-sm font-bold text-parchment-900 focus:outline-none focus:border-vermilion-600">
+              <option value="DEFAULT">Theo cấu hình Admin</option>
+              <option value="20">20 câu (5 phút)</option>
+              <option value="30">30 câu (7.5 phút)</option>
+              <option value="50">50 câu (12.5 phút)</option>
+              <option value="100">100 câu (25 phút)</option>
+              <option value="ALL">Toàn bộ bộ đề</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <p class="text-xs text-parchment-700">
+            Lưu ý: Khi nhấn <strong>Bắt đầu làm bài</strong>, đồng hồ 15 giây cho Câu 1 sẽ kích hoạt ngay lập tức.
+          </p>
+          <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-base font-extrabold bg-gradient-to-r from-vermilion-700 via-vermilion-600 to-amber-700 hover:from-vermilion-600 hover:to-amber-600 text-amber-100 shadow-lg shadow-vermilion-900/25 border border-amber-300/60 transition transform active:scale-98 cursor-pointer">
+            <span>Bắt Đầu Làm Bài Kiểm Tra</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       MÀN HÌNH 2: PHÒNG THI TRẮC NGHIỆM (15 GIÂY / CÂU, KHÔNG XEM ĐÁP ÁN)
+       ========================================================================= -->
+  <section id="view-exam" class="hidden relative z-10">
+    <div id="exam-stage-wrapper" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5">
+      <!-- Thanh thoát trình chiếu nếu đang bật -->
+      <div id="exam-presentation-bar" class="hidden items-center justify-between bg-vermilion-900 text-amber-100 px-4 py-2.5 rounded-2xl border border-amber-400/50 shadow-lg">
+        <span class="text-xs sm:text-sm font-bold">Chế độ Trình Chiếu Lớp Học • Nhấn phím 1–4 hoặc A–D để chọn nhanh</span>
+        <button id="btn-exit-presentation-exam" type="button" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-amber-400 text-red-950 cursor-pointer">
+          Thoát trình chiếu
+        </button>
+      </div>
+
+      <!-- Thông tin thí sinh & Đồng hồ đếm ngược 15 giây -->
+      <div class="epic-scroll-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-parchment-700">Thí sinh:</span>
+            <span id="exam-student-display" class="text-sm sm:text-base font-extrabold text-vermilion-900">---</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span id="exam-progress-text" class="px-2.5 py-0.5 rounded-lg bg-vermilion-800 text-amber-200">
+              Câu 1 / 30
+            </span>
+            <span id="exam-grade-badge" class="px-2.5 py-0.5 rounded-lg bg-amber-200/80 text-parchment-900 border border-amber-400">
+              Lớp 12
+            </span>
+            <span id="exam-diff-badge" class="px-2.5 py-0.5 rounded-lg bg-red-100 text-vermilion-800 border border-red-300">
+              Siêu bẫy HSG
+            </span>
+          </div>
+        </div>
+
+        <!-- Vòng tròn đồng hồ đếm ngược 15 giây -->
+        <div id="timer-widget" class="flex items-center gap-3 bg-white/90 px-4 py-2 rounded-2xl border-2 border-amber-400 shadow-sm">
+          <div class="relative w-12 h-12 flex items-center justify-center">
+            <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="20" stroke="#e5d5b5" stroke-width="4.5" fill="none" />
+              <circle id="timer-ring-progress" cx="24" cy="24" r="20" stroke="#a62c1c" stroke-width="4.5" stroke-linecap="round" fill="none" stroke-dasharray="125.66" stroke-dashoffset="0" class="transition-all duration-200" />
+            </svg>
+            <span id="timer-seconds-text" class="absolute text-base font-black tabular-nums text-vermilion-800">15</span>
+          </div>
+          <div class="text-left">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-parchment-700">Thời gian còn lại</div>
+            <div id="timer-status-hint" class="text-xs font-bold text-vermilion-700">Tự chuyển khi hết giờ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh tiến trình tuyến tính 15 giây -->
+      <div class="w-full h-2.5 rounded-full bg-parchment-300/80 overflow-hidden border border-amber-500/40 shadow-inner">
+        <div id="timer-linear-bar" class="h-full bg-gradient-to-r from-amber-500 via-orange-600 to-vermilion-700 transition-all duration-100" style="width: 100%;"></div>
+      </div>
+
+      <!-- Thẻ câu hỏi trắc nghiệm -->
+      <article id="exam-question-card" class="epic-scroll-card rounded-3xl p-6 sm:p-9 space-y-6 slide-flip-enter">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/70 pb-3">
+          <span id="exam-topic-label" class="text-xs sm:text-sm font-bold text-parchment-800">
+            Chuyên đề Lịch sử
+          </span>
+          <span class="imperial-seal px-2.5 py-0.5 rounded text-[11px] font-black uppercase tracking-wider bg-red-50/70">
+            Cảnh giác bẫy tư duy • 4 phương án nhiễu cao
+          </span>
+        </div>
+
+        <h2 id="exam-question-text" class="exam-question-title text-lg sm:text-2xl font-bold text-parchment-900 leading-snug">
+          Đang chuẩn bị đề thi...
+        </h2>
+
+        <div id="exam-options-list" class="grid grid-cols-1 gap-3.5"></div>
+
+        <!-- Thông báo trạng thái chốt đáp án (không hiện đúng/sai) -->
+        <div id="exam-lock-feedback" class="hidden rounded-2xl bg-amber-100/90 border border-amber-400 px-4 py-3 text-center text-sm font-extrabold text-parchment-900">
+          Đã ghi nhận phương án của bạn! Đang chuyển sang câu tiếp theo...
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       MÀN HÌNH 3: HOÀN THÀNH BÀI THI (CỦA THÍ SINH)
+       ========================================================================= -->
+  <section id="view-result" class="hidden relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="epic-scroll-card rounded-3xl p-6 sm:p-10 text-center space-y-6">
+      <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-vermilion-700 p-1 shadow-lg">
+        <div class="w-full h-full rounded-full bg-vermilion-900 flex items-center justify-center text-2xl">
+          🏆
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest bg-emerald-100 text-emerald-900 border border-emerald-300">
+          ✓ Đã Nộp Bài & Gửi Kết Quả Tới Admin
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-vermilion-900">
+          HOÀN THÀNH BÀI SÁT HẠCH
+        </h2>
+        <p id="res-student-subtitle" class="text-sm sm:text-base font-bold text-parchment-800">
+          Thí sinh: ---
+        </p>
+      </div>
+
+      <!-- Bảng điểm tổng hợp -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="rounded-2xl bg-white/90 border-2 border-amber-400 p-4">
+          <div class="text-xs font-bold uppercase text-parchment-700">Điểm số (thang 10)</div>
+          <div id="res-score-10" class="text-2xl sm:text-3xl font-black text-vermilion-700 mt-1">0.0</div>
+        </div>
+        <div class="rounded-2xl bg-emerald-50/90 border border-emerald-300 p-4">
+          <div class="text-xs font-bold uppercase text-emerald-800">Số câu đúng</div>
+          <div id="res-correct-count" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-1">0</div>
+        </div>
+        <div class="rounded-2xl bg-rose-50/90 border border-rose-300 p-4">
+          <div class="text-xs font-bold uppercase text-rose-800">Số câu sai</div>
+          <div id="res-wrong-count" class="text-2xl sm:text-3xl font-black text-rose-700 mt-1">0</div>
+        </div>
+        <div class="rounded-2xl bg-amber-50/90 border border-amber-300 p-4">
+          <div class="text-xs font-bold uppercase text-amber-900">Hết giờ / Bỏ qua</div>
+          <div id="res-timeout-count" class="text-2xl sm:text-3xl font-black text-amber-700 mt-1">0</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-parchment-100/90 border border-amber-300 p-4 text-xs sm:text-sm text-parchment-800 space-y-1">
+        <p>Tổng thời gian làm bài: <strong id="res-duration">0 giây</strong></p>
+        <p class="italic text-parchment-700">
+          Để bảo mật bộ đề cho các thí sinh khác đang thi, chi tiết đáp án chỉ hiển thị trong Bảng điều khiển của Giám thị (Admin).
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button id="btn-back-lobby" type="button" class="px-6 py-3 rounded-2xl text-sm font-extrabold bg-vermilion-800 hover:bg-vermilion-700 text-amber-100 shadow transition cursor-pointer">
+          Quay về Cổng Ghi Danh (Thí sinh tiếp theo)
+        </button>
+        <button id="btn-result-to-admin" type="button" class="px-5 py-3 rounded-2xl text-sm font-bold bg-amber-200 hover:bg-amber-300 text-parchment-900 border border-amber-400 transition cursor-pointer">
+          Mở Bảng Điểm Admin
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       MÀN HÌNH 4: BẢNG ĐIỀU KHIỂN ADMIN (GIÁM THỊ COI KẾT QUẢ & CẤU HÌNH ĐỀ)
+       ========================================================================= -->
+  <section id="view-admin" class="hidden relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Thanh tiêu đề Admin -->
+    <div class="epic-scroll-card rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-xs font-extrabold bg-vermilion-800 text-amber-200 mb-1.5">
+          QUYỀN GIÁM THỊ (ADMIN)
+        </div>
+        <h2 class="font-display text-xl sm:text-3xl font-black text-vermilion-900">
+          BẢNG TỔNG HỢP KẾT QUẢ & QUẢN TRỊ PHÒNG THI
+        </h2>
+        <p class="text-xs sm:text-sm text-parchment-800">
+          Theo dõi bảng xếp hạng thí sinh theo thời gian thực, soi chi tiết từng câu làm bài và tùy chỉnh cấu trúc đề thi Lớp 6 – 12.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-refresh-results" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-400 text-red-950 shadow cursor-pointer">
+          Làm mới dữ liệu
+        </button>
+        <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-600 text-white shadow cursor-pointer">
+          Xuất File Excel / CSV
+        </button>
+        <button id="btn-admin-exit" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-parchment-800 hover:bg-parchment-900 text-amber-100 cursor-pointer">
+          Về Cổng Thí Sinh
+        </button>
+      </div>
+    </div>
+
+    <!-- Cấu hình phòng thi mặc định của Admin -->
+    <div class="epic-scroll-card rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/70 pb-2.5">
+        <h3 class="font-display text-base sm:text-lg font-extrabold text-vermilion-900">
+          Cấu Hình Đề Thi Mặc Định Cho Phòng Thi
+        </h3>
+        <span id="admin-bank-count" class="text-xs font-bold text-parchment-800">
+          Ngân hàng hiện có: 145 câu hỏi chuẩn (Lớp 6 – 12)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+        <div>
+          <label for="admin-cfg-count" class="block text-xs font-extrabold uppercase text-parchment-800 mb-1">
+            Số câu hỏi mặc định
+          </label>
+          <select id="admin-cfg-count" class="w-full rounded-xl border border-amber-400 bg-white px-3 py-2 text-sm font-bold">
+            <option value="20">20 câu hỏi</option>
+            <option value="30" selected>30 câu hỏi</option>
+            <option value="40">40 câu hỏi</option>
+            <option value="50">50 câu hỏi</option>
+            <option value="100">100 câu hỏi</option>
+            <option value="ALL">Toàn bộ ngân hàng đề</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="admin-cfg-grade" class="block text-xs font-extrabold uppercase text-parchment-800 mb-1">
+            Phạm vi Khối lớp
+          </label>
+          <select id="admin-cfg-grade" class="w-full rounded-xl border border-amber-400 bg-white px-3 py-2 text-sm font-bold">
+            <option value="ALL">Tất cả từ Lớp 6 đến Lớp 12</option>
+            <option value="Lớp 6">Chỉ Lịch sử Lớp 6</option>
+            <option value="Lớp 7">Chỉ Lịch sử Lớp 7</option>
+            <option value="Lớp 8">Chỉ Lịch sử Lớp 8</option>
+            <option value="Lớp 9">Chỉ Lịch sử Lớp 9</option>
+            <option value="Lớp 10">Chỉ Lịch sử Lớp 10</option>
+            <option value="Lớp 11">Chỉ Lịch sử Lớp 11</option>
+            <option value="Lớp 12">Chỉ Lịch sử Lớp 12</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="admin-cfg-difficulty" class="block text-xs font-extrabold uppercase text-parchment-800 mb-1">
+            Mức độ bẫy & phân hóa
+          </label>
+          <select id="admin-cfg-difficulty" class="w-full rounded-xl border border-amber-400 bg-white px-3 py-2 text-sm font-bold">
+            <option value="MIXED_HARD">Phân hóa chuẩn (75% Vận dụng cao & Siêu bẫy HSG)</option>
+            <option value="HARD_ONLY">Cực hạn: 100% Siêu bẫy HSG & Vận dụng cao</option>
+            <option value="ALL_ORDER">Tăng dần độ khó (Vận dụng → Siêu bẫy HSG)</option>
+          </select>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="btn-save-admin-cfg" type="button" class="flex-1 px-4 py-2 rounded-xl text-sm font-extrabold bg-vermilion-700 hover:bg-vermilion-600 text-amber-100 shadow cursor-pointer">
+            Lưu cấu hình
+          </button>
+          <button id="btn-clear-all-results" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 cursor-pointer" title="Xóa toàn bộ bài nộp cũ">
+            Xóa dữ liệu thi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top 3 Bảng Vàng Danh Dự -->
+    <div id="admin-podium" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+    <!-- Bảng danh sách chi tiết toàn bộ thí sinh -->
+    <div class="epic-scroll-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <h3 class="font-display text-lg font-extrabold text-vermilion-900">
+            Danh Sách Thí Sinh Đã Nộp Bài (<span id="admin-total-submissions">0</span>)
+          </h3>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="admin-search-student" type="text" placeholder="Tìm tên thí sinh hoặc lớp..." class="rounded-xl border border-amber-400 bg-white px-3.5 py-1.5 text-sm font-medium focus:outline-none focus:border-vermilion-600" />
+          <select id="admin-sort-select" class="rounded-xl border border-amber-400 bg-white px-3 py-1.5 text-sm font-bold">
+            <option value="SCORE_DESC">Sắp xếp: Điểm cao nhất</option>
+            <option value="TIME_DESC">Sắp xếp: Mới nộp nhất</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-amber-300 bg-white/95">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-vermilion-900 text-amber-200 uppercase text-[11px] tracking-wider">
+              <th class="py-3 px-3">Hạng</th>
+              <th class="py-3 px-3">Họ và tên thí sinh</th>
+              <th class="py-3 px-3">Lớp</th>
+              <th class="py-3 px-3">Điểm (10)</th>
+              <th class="py-3 px-3">Đúng / Tổng</th>
+              <th class="py-3 px-3">Hết giờ</th>
+              <th class="py-3 px-3">Thời gian làm</th>
+              <th class="py-3 px-3">Thời điểm nộp</th>
+              <th class="py-3 px-3 text-right">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="admin-results-tbody" class="divide-y divide-amber-200/70"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       MODAL ĐĂNG NHẬP KHU VỰC ADMIN
+       ========================================================================= -->
+  <div id="modal-admin-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4">
+    <div class="epic-scroll-card rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-amber-300 pb-3">
+        <h3 class="font-display text-lg font-black text-vermilion-900">Admin</h3>
+        <button id="btn-close-admin-login" type="button" class="p-1.5 rounded-lg hover:bg-amber-200/60 text-parchment-900 cursor-pointer">✕</button>
+      </div>
+
+      <form id="form-admin-login" class="space-y-4">
+        <div>
+          <input id="input-admin-password" type="password" required autocomplete="off" placeholder="Nhập mật khẩu..." class="w-full rounded-xl border-2 border-amber-300 bg-white px-4 py-2.5 text-sm font-bold focus:outline-none focus:border-vermilion-600" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="btn-cancel-admin-login" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-parchment-900 cursor-pointer">
+            Hủy
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-vermilion-800 hover:bg-vermilion-700 text-amber-100 cursor-pointer">
+            Xác Nhận
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL SOI CHI TIẾT BÀI LÀM THÍ SINH (DÀNH CHO ADMIN)
+       ========================================================================= -->
+  <div id="modal-submission-detail" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4">
+    <div class="epic-scroll-card rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-vermilion-900 text-amber-100 flex items-center justify-between">
+        <div>
+          <h3 id="detail-modal-title" class="font-display text-lg font-extrabold text-amber-200">
+            Chi Tiết Bài Làm Thí Sinh
+          </h3>
+          <p id="detail-modal-meta" class="text-xs text-amber-100/80 mt-0.5"></p>
+        </div>
+        <button id="btn-close-detail-modal" type="button" class="px-3 py-1.5 rounded-xl bg-amber-400 text-red-950 text-xs font-extrabold cursor-pointer">
+          Đóng
+        </button>
+      </div>
+
+      <div id="detail-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL XÁC NHẬN TÙY CHỈNH (THAY THẾ CONFIRM/ALERT)
+       ========================================================================= -->
+  <div id="modal-custom-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4">
+    <div class="epic-scroll-card rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <h3 id="custom-confirm-title" class="font-display text-lg font-black text-vermilion-900">Xác nhận</h3>
+      <p id="custom-confirm-msg" class="text-sm text-parchment-800 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="custom-confirm-no" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-parchment-900 cursor-pointer">
+          Hủy bỏ
+        </button>
+        <button id="custom-confirm-yes" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-vermilion-700 hover:bg-vermilion-600 text-white cursor-pointer">
+          Xác nhận
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SCRIPT FIREBASE FIRESTORE + NGÂN HÀNG CÂU HỎI LỊCH SỬ LỚP 6 - 12
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      doc,
+      setDoc,
+      getDocs,
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. NGÂN HÀNG CÂU HỎI LỊCH SỬ LỚP 6 – 12 (CẤP ĐỘ VẬN DỤNG CAO & SIÊU BẪY HSG)
+    //    Thiết kế 4 phương án A, B, C, D đồng đều độ dài, cấu trúc ngữ pháp và cài bẫy sâu
+    // =========================================================================
+    const QUESTION_BANK = [
+      // -------------------- LỊCH SỬ LỚP 6 (CỔ ĐẠI & BẮC THUỘC) --------------------
+      {
+        id: 1,
+        grade: "Lớp 6",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Cổ đại phương Đông & phương Tây",
+        question: "Điểm khác biệt căn bản về cơ chế hình thành quyền lực nhà nước giữa các quốc gia cổ đại phương Đông (Ai Cập, Lưỡng Hà) với các thành bang cổ đại phương Tây (A-ten, Rô-ma) bắt nguồn trực tiếp từ nhân tố nào?",
+        options: [
+          "Yêu cầu tập trung quyền lực tối cao để quản lí hệ thống thủy lợi quy mô lớn trên lưu vực sông lớn đối lập với cơ cấu kinh tế công – thương nghiệp biển thúc đẩy thiết chế dân chủ hoặc cộng hòa",
+          "Sự phát triển sớm của công cụ đồ sắt giúp phương Đông xóa bỏ hoàn toàn chế độ tư hữu ruộng đất trong khi phương Tây duy trì chế độ công hữu ruộng đất suốt thời kì cổ đại",
+          "Trình độ phát minh chữ viết ghi âm ở phương Đông tạo điều kiện ban hành luật thành văn sớm hơn so với hệ thống chữ tượng hình mang tính thần quyền khép kín của phương Tây",
+          "Tác động của các cuộc chiến tranh chinh phục bên ngoài khiến phương Đông thiết lập chế độ cộng hòa quý tộc còn phương Tây duy trì vĩnh viễn chế độ quân chủ chuyên chế"
+        ],
+        answer: 0,
+        explanation: "Bẫy ở B (ngược quy luật đồ sắt & tư hữu: phương Tây dùng đồ sắt sớm hơn và tư hữu phát triển mạnh), C (ngược hệ thống chữ viết: phương Tây dùng chữ cái ghi âm, phương Đông dùng chữ tượng hình/hình nêm), D (ngược thể chế chính trị)."
+      },
+      {
+        id: 2,
+        grade: "Lớp 6",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Dân chủ cổ đại Hi Lạp – Rô-ma",
+        question: "Nhận định nào phản ánh đúng nhất bản chất giai cấp và giới hạn lịch sử của nền dân chủ tại thành bang A-ten (Hi Lạp cổ đại) dưới thời Pê-ri-clét thế kỉ V TCN?",
+        options: [
+          "Mở rộng quyền tham chính và hưởng trợ cấp công vụ cho toàn bộ công dân nam tự do trưởng thành nhưng vẫn loại trừ tuyệt đối phụ nữ, ngoại kiều và đông đảo lực lượng nô lệ sản xuất",
+          "Xóa bỏ hoàn toàn sự phân hóa giàu nghèo giữa các tầng lớp cư dân tự do thông qua việc chia đều ruộng đất công và trao quyền bỏ phiếu ngang nhau cho cả nô lệ lẫn chủ nô",
+          "Trao quyền lập pháp tối cao cho Hội đồng 500 người do quý tộc cha truyền con nối nắm giữ, đồng thời tước bỏ toàn bộ quyền thảo luận của Đại hội nhân dân tại quảng trường A-gô-ra",
+          "Thiết lập mô hình tam quyền phân lập hiện đại bảo đảm quyền bình đẳng trước pháp luật cho mọi cư dân sinh sống trên lãnh thổ thành bang không phân biệt nguồn gốc xuất thân"
+        ],
+        answer: 0,
+        explanation: "Bẫy Cài: Dân chủ A-ten là nền dân chủ chủ nô—tiến bộ vượt bậc thời cổ đại nhưng vẫn dựa trên sự bóc lột nô lệ và chỉ dành quyền công dân cho nam giới tự do bản địa."
+      },
+      {
+        id: 3,
+        grade: "Lớp 6",
+        difficulty: "Vận dụng cao",
+        topic: "Nhà nước Văn Lang – Âu Lạc",
+        question: "So với nhà nước Văn Lang thời Hùng Vương, bước chuyển biến về chất trong tổ chức phòng thủ quốc gia của nhà nước Âu Lạc thời An Dương Vương được thể hiện tập trung ở điểm nào?",
+        options: [
+          "Chuyển trung tâm quyền lực từ vùng trung du xuống đỉnh tam giác châu thổ sông Hồng, xây dựng thành lũy kiên cố kết hợp thủy – bộ liên hoàn và chế tạo vũ khí bắn xa hàng loạt",
+          "Xóa bỏ hoàn toàn chế độ cha truyền con nối của thủ lĩnh tối cao để thiết lập bộ máy quan lại tuyển chọn thông qua các kì thi khoa cử thống nhất từ trung ương tới từng công xã",
+          "Tổ chức lực lượng quân đội thường trực chuyên nghiệp gồm hàng chục vạn kỵ binh tinh nhuệ đóng dọc theo hệ thống trường thành bằng đá kéo dài suốt dãy Trường Sơn",
+          "Thiết lập liên minh quân sự chặt chẽ với các vương quốc ở lưu vực sông Hằng nhằm nhập khẩu kĩ thuật đúc vũ khí bằng thép và xây dựng hạm đội viễn dương quy mô lớn"
+        ],
+        answer: 0,
+        explanation: "Bẫy kiến thức anachronism (đưa yếu tố đời sau vào cổ đại): B gán khoa cử phong kiến, C gán kỵ binh và trường thành đá, D gán hạm đội viễn dương vào thời Âu Lạc."
+      },
+      {
+        id: 4,
+        grade: "Lớp 6",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Thời kì Bắc thuộc (179 TCN – 938)",
+        question: "Vì sao chính sách 'đưa người Hán sang ở lẫn với dân Việt, bắt học chữ Hán và tuân theo lễ giáo Hán' của các triều đại phong kiến phương Bắc được đánh giá là thủ đoạn thâm độc nhất trong hơn một nghìn năm Bắc thuộc?",
+        options: [
+          "Nhằm xóa bỏ tận gốc tiếng nói, phong tục và ý thức cội nguồn bản địa để biến người Việt thành người Hán, từ đó triệt tiêu vĩnh viễn động lực đấu tranh giành độc lập của dân tộc",
+          "Nhằm nâng cao nhanh chóng trình độ khoa học kĩ thuật và đào tạo đội ngũ trí thức bản địa đủ năng lực tự quản lí bộ máy hành chính cấp châu, quận thay thế quan lại phương Bắc",
+          "Nhằm xóa bỏ hoàn toàn chế độ bóc lột tô thuế và lao dịch nặng nề đối với cư dân Giao Châu để tranh thủ sự ủng hộ tự nguyện của tầng lớp hào trưởng địa phương",
+          "Nhằm bảo tồn nguyên vẹn cấu trúc công xã nông thôn truyền thống và khuyến khích sự phát triển song song của chữ viết bản địa bên cạnh hệ thống văn tự Hán"
+        ],
+        answer: 0,
+        explanation: "Đồng hóa văn hóa – huyết thống là âm mưu diệt chủng về mặt tinh thần nhằm biến lãnh thổ Âu Lạc cũ thành một bộ phận vĩnh viễn của đế chế phương Bắc."
+      },
+      {
+        id: 5,
+        grade: "Lớp 6",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Khởi nghĩa Lý Bí & Nhà nước Vạn Xuân (542–602)",
+        question: "Điểm tiến bộ vượt bậc về ý thức độc lập dân tộc của cuộc khởi nghĩa Lý Bí và sự thành lập nhà nước Vạn Xuân (năm 544) so với khởi nghĩa Hai Bà Trưng (năm 40) là gì?",
+        options: [
+          "Không chỉ đánh đuổi chính quyền đô hộ mà còn chủ động đặt quốc hiệu riêng ngang hàng với phương Bắc, đặt niên hiệu độc lập, tổ chức triều đình hai ban văn – võ và đúc tiền tệ riêng",
+          "Lần đầu tiên nhận được sự công nhận chính thức bằng hiệp ước ngoại giao của triều đình phương Bắc về đường biên giới trên bộ và trên biển của quốc gia độc lập",
+          "Đánh bại hoàn toàn âm mưu tái xâm lược của phong kiến phương Bắc, mở ra thời kì độc lập tự chủ liên tục kéo dài suốt ba thế kỉ mà không chịu bất kì sự đô hộ nào nữa",
+          "Xóa bỏ hoàn toàn cơ cấu làng xã cổ truyền để xây dựng hệ thống hành chính theo mô hình lục bộ tập quyền cao độ trên toàn bộ lãnh thổ từ Bắc chí Nam"
+        ],
+        answer: 0,
+        explanation: "Bẫy C rất dễ dính: Nhà nước Vạn Xuân tồn tại đến năm 602 thì bị nhà Tùy đánh bại, chưa mở ra thời kì độc lập vĩnh viễn (phải đến năm 938 mới chấm dứt hoàn toàn Bắc thuộc)."
+      },
+      {
+        id: 6,
+        grade: "Lớp 6",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Khúc Thừa Dụ (905) & Ngô Quyền (938)",
+        question: "So sánh bước ngoặt lịch sử do Khúc Thừa Dụ tạo ra năm 905 với chiến thắng Bạch Đằng của Ngô Quyền năm 938, nhận định nào phân định chính xác vị thế của hai sự kiện này?",
+        options: [
+          "Khúc Thừa Dụ giành quyền tự chủ thực chất dưới danh nghĩa chức quan Tiết độ sứ của nhà Đường đang suy yếu; còn Ngô Quyền đập tan ý chí xâm lược của Nam Hán, chấm dứt vĩnh viễn thời kì Bắc thuộc",
+          "Khúc Thừa Dụ tuyên bố xưng đế và lập triều đại độc lập hoàn toàn với phương Bắc; còn Ngô Quyền chỉ giành lại quyền tự trị nội bộ trong khuôn khổ chế độ Tiết độ sứ cũ",
+          "Cả hai sự kiện đều diễn ra bằng hình thức đấu tranh ngoại giao hòa bình mà không cần sử dụng lực lượng vũ trang để tiêu diệt quân đội của chính quyền đô hộ phương Bắc",
+          "Khúc Thừa Dụ chấm dứt hoàn toàn ách thống trị của nhà Nam Hán ở Tĩnh Hải quân; còn Ngô Quyền mở đầu cuộc đấu tranh giải phóng dân tộc chống lại ách đô hộ của nhà Đường"
+        ],
+        answer: 0,
+        explanation: "Bẫy đảo ngược thời điểm & kẻ thù: Khúc Thừa Dụ tận dụng lúc nhà Đường suy tàn (905) để giành tự chủ; Ngô Quyền đánh bại quân Nam Hán (938) để giành độc lập hoàn toàn."
+      },
+      {
+        id: 7,
+        grade: "Lớp 6",
+        difficulty: "Vận dụng cao",
+        topic: "Văn hóa Đông Sơn & Sức sống bản địa",
+        question: "Nhân tố xã hội nào đóng vai trò như một 'pháo đài bền vững' bảo vệ tiếng Việt, phong tục tập quán và ý thức cộng đồng của người Việt suốt hơn một nghìn năm Bắc thuộc?",
+        options: [
+          "Cấu trúc công xã nông thôn (làng xã) với tính tự quản tương đối cao, nơi chính quyền đô hộ phương Bắc không thể vươn bộ máy cai trị trực tiếp xuống tận từng đơn vị cơ sở",
+          "Hệ thống trường học dạy chữ Việt cổ được các hào trưởng địa phương duy trì công khai tại tất cả các trung tâm châu, quận của chính quyền đô hộ phương Bắc",
+          "Chính sách bảo tồn nguyên trạng luật tục Văn Lang – Âu Lạc do các thái thú nhà Hán và tiết độ sứ nhà Đường ban hành nhằm ổn định trật tự xã hội vùng biên viễn",
+          "Sự tách biệt tuyệt đối về địa lí giữa vùng đồng bằng sông Hồng với các trung tâm kinh tế – văn hóa của phương Bắc khiến hai bên không có bất kì sự tiếp xúc nào"
+        ],
+        answer: 0,
+        explanation: "Bẫy kiến thức: Phương Bắc chỉ kiểm soát được cấp châu, quận; cấp làng xã vẫn do người Việt tự quản theo hương ước, giữ gìn tiếng nói và nếp sống cổ truyền."
+      },
+      {
+        id: 8,
+        grade: "Lớp 6",
+        difficulty: "Vận dụng cao",
+        topic: "Vương quốc Phù Nam & Chăm-pa",
+        question: "Nét tương đồng nổi bật về phương thức phát triển kinh tế – văn hóa của vương quốc cổ Phù Nam (thế kỉ I – VII) và vương quốc cổ Chăm-pa (thế kỉ II – X) là gì?",
+        options: [
+          "Kết hợp chặt chẽ nông nghiệp trồng lúa với hoạt động thương mại đường biển quốc tế sầm uất, đồng thời tiếp thu và bản địa hóa sâu sắc các yếu tố văn minh Ấn Độ",
+          "Phát triển thuần túy kinh tế du mục trên cao nguyên và tiếp nhận toàn bộ hệ thống chữ viết tượng hình cùng mô hình khoa cử Nho giáo từ văn minh Trung Hoa",
+          "Duy trì chính sách đóng cửa tự cung tự cấp khép kín, từ chối mọi giao lưu hàng hải với thương nhân nước ngoài để bảo vệ tính thuần nhất của tín ngưỡng bản địa",
+          "Xây dựng các đô thị công nghiệp cơ khí quy mô lớn dọc bờ biển miền Trung và hạ lưu sông Mê Kông nhờ nguồn vốn đầu tư trực tiếp của thương nhân Tây Âu"
+        ],
+        answer: 0,
+        explanation: "Cả Chăm-pa và Phù Nam đều nằm trên tuyến hàng hải quốc tế nối Ấn Độ Dương với Thái Bình Dương và chịu ảnh hưởng đậm nét của văn minh Ấn Độ (Hin-đu giáo, Phật giáo, chữ Phạn)."
+      },
+
+      // -------------------- LỊCH SỬ LỚP 7 (TRUNG ĐẠI THẾ GIỚI & ĐẠI VIỆT X–XV) --------------------
+      {
+        id: 9,
+        grade: "Lớp 7",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Lãnh địa phong kiến & Thành thị trung đại Tây Âu",
+        question: "Sự trỗi dậy của các thành thị trung đại ở Tây Âu từ thế kỉ XI đã làm lung lay tận gốc cơ sở tồn tại của chế độ phong kiến phân quyền theo cơ chế kinh tế – chính trị nào?",
+        options: [
+          "Phá vỡ tính chất tự cung tự cấp khép kín của lãnh địa phong kiến, thúc đẩy kinh tế hàng hóa – tiền tệ phát triển và tạo ra tầng lớp thị dân liên minh với nhà vua xóa bỏ cát cứ",
+          "Tăng cường quyền thu thuế và quyền xét xử độc lập của các lãnh chúa phong kiến đối với thợ thủ công và thương nhân sinh sống bên trong phạm vi lãnh địa",
+          "Chuyển toàn bộ lực lượng nông nô từ các lãnh địa nông thôn sang làm công nhân trong các công trường thủ công cơ khí hóa do nhà thờ Ki-tô giáo quản lí",
+          "Củng cố quyền lực tối cao của Giáo hội Rô-ma thông qua việc cấm đoán hoạt động cho vay lấy lãi và hạn chế giao thương đường biển qua Địa Trung Hải"
+        ],
+        answer: 0,
+        explanation: "Thành thị trung đại vừa giải thể kinh tế tự nhiên đóng kín của lãnh địa, vừa tạo đồng minh giai cấp (thị dân) giúp nhà vua tập trung quyền lực thống nhất quốc gia."
+      },
+      {
+        id: 10,
+        grade: "Lớp 7",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Văn hóa Phục hưng & Cải cách tôn giáo Tây Âu",
+        question: "Điểm hạn chế mang tính thời đại của phong trào Văn hóa Phục hưng ở Tây Âu (thế kỉ XIV – XVII) xuất phát từ lập trường giai cấp nào của các nhà tư tưởng nhân văn?",
+        options: [
+          "Chỉ tập trung phê phán sự thối nát của giáo hội phong kiến và giải phóng tư tưởng cho tầng lớp trên, chưa hướng tới đấu tranh xóa bỏ chế độ bóc lột đối với quần chúng lao động",
+          "Hoàn toàn phủ nhận mọi thành tựu khoa học tự nhiên và thiên văn học để quay trở lại đề cao tuyệt đối thần quyền và chủ nghĩa kinh viện thời trung cổ",
+          "Chủ trương phát động các cuộc khởi nghĩa vũ trang của nông dân nghèo nhằm thiết lập chế độ công hữu ruộng đất và xóa bỏ giai cấp tư sản mới hình thành",
+          "Kêu gọi các quốc gia Tây Âu đóng cửa biên giới văn hóa và chấm dứt mọi hoạt động phát kiến địa lí nhằm bảo vệ trật tự phong kiến truyền thống"
+        ],
+        answer: 0,
+        explanation: "Bẫy kiến thức sâu: Văn hóa Phục hưng mang tính chất tư sản nên chỉ chống phong kiến về mặt tư tưởng, tôn giáo chứ chưa đứng trên lập trường của nhân dân lao động để xóa bỏ áp bức giai cấp."
+      },
+      {
+        id: 11,
+        grade: "Lớp 7",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Chính sách quân sự thời Lý – Trần",
+        question: "Chính sách 'ngụ binh ư nông' dưới thời Lý – Trần thể hiện sự giải quyết hài hòa mối quan hệ giữa quốc phòng và kinh tế thông qua cơ chế tổ chức nào?",
+        options: [
+          "Đăng kí tên binh lính vào sổ quân nhưng cho thay phiên nhau về quê sản xuất nông nghiệp trong thời bình, chỉ tập trung toàn bộ lực lượng khi có chiến tranh hoặc luyện tập định kì",
+          "Giải thể hoàn toàn lực lượng quân đội thường trực ở kinh thành để toàn bộ thanh niên trai tráng tập trung khai hoang mở rộng diện tích ruộng đất công làng xã",
+          "Giao toàn bộ ruộng đất quốc khố cho các tướng lĩnh quân đội trực tiếp quản lí như thái ấp cha truyền con nối để tự túc lương thảo cho quân đội quanh năm",
+          "Tuyển mộ binh lính chuyên nghiệp từ tầng lớp thương nhân giàu có ở các đô thị và miễn hoàn toàn nghĩa vụ quân sự cho cư dân nông nghiệp ở các lộ, phủ"
+        ],
+        answer: 0,
+        explanation: "'Ngụ binh ư nông' vừa bảo đảm sức sản xuất nông nghiệp (gốc của kinh tế Đại Việt), vừa duy trì khả năng tổng động viên nhanh chóng toàn dân đánh giặc."
+      },
+      {
+        id: 12,
+        grade: "Lớp 7",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Kháng chiến chống Tống (1075–1077)",
+        question: "Vì sao cuộc tập kích sang đất Tống (Ung Châu, Khâm Châu, Liêm Châu) của Lý Thường Kiệt cuối năm 1075 được lịch sử khẳng định mang tính chất 'tự vệ chính đáng' chứ không phải chiến tranh xâm lược?",
+        options: [
+          "Mục tiêu duy nhất là tiêu hủy các căn cứ hậu cần và sinh lực địch đang chuẩn bị xâm lược Đại Việt, sau khi hoàn thành mục tiêu đã chủ động rút quân về lập phòng tuyến phòng thủ",
+          "Vì triều đình nhà Lý đã nhận được sự đồng ý bằng văn bản của vua Tống trước khi đưa quân vượt qua biên giới phía Bắc để kiểm tra các kho lương thảo",
+          "Vì quân đội Đại Việt chỉ sử dụng lực lượng dân binh địa phương mà không huy động quân chủ lực của triều đình trong suốt quá trình tiến công sang đất Tống",
+          "Vì ngay sau khi hạ thành Ung Châu, Lý Thường Kiệt đã sáp nhập vĩnh viễn vùng đất này vào lãnh thổ Đại Việt và đặt bộ máy quan lại cai trị lâu dài"
+        ],
+        answer: 0,
+        explanation: "Bẫy D rất tinh vi: Nếu sáp nhập đất thì sẽ thành chiến tranh xâm lược/mở rộng; Lý Thường Kiệt đánh xong liền rút quân về sông Như Nguyệt phòng thủ, thể hiện rõ mục đích tự vệ."
+      },
+      {
+        id: 13,
+        grade: "Lớp 7",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Ba lần kháng chiến chống Mông – Nguyên (1258–1288)",
+        question: "Điểm phát triển vượt bậc về nghệ thuật quân sự trong cuộc kháng chiến chống quân Nguyên lần thứ ba (1287–1288) so với hai lần kháng chiến trước (1258 và 1285) là gì?",
+        options: [
+          "Chủ động tiêu diệt đoàn thuyền lương của Trương Văn Hổ tại Vân Đồn để đẩy quân địch vào thế tuyệt lương trước khi quyết chiến chiến lược trên sông Bạch Đằng",
+          "Lần đầu tiên áp dụng kế sách tạm rút lui khỏi kinh thành Thăng Long và thực hiện triệt để chủ trương 'vườn không nhà trống' để làm tiêu hao sinh lực địch",
+          "Lần đầu tiên huy động sức mạnh đoàn kết toàn dân thông qua việc triệu tập Hội nghị Diên Hồng và hội nghị các vương hầu tại bến Bình Than",
+          "Đánh bại quân xâm lược ngay tại khu vực biên giới phía Bắc bằng chiến thuật phòng ngự trận địa cố định khiến giặc không thể tiến sâu vào đồng bằng"
+        ],
+        answer: 0,
+        explanation: "Bẫy B & C thuộc về lần 1 (1258) và lần 2 (1285). Đến lần 3 (1287–1288), nhà Trần nhìn thấu điểm yếu chí tử của Thoát Hoan là đường vận lương thủy nên đánh thẳng vào đoàn thuyền lương Vân Đồn."
+      },
+      {
+        id: 14,
+        grade: "Lớp 7",
+        difficulty: "Vận dụng cao",
+        topic: "Văn hóa Đại Việt thời Lý – Trần",
+        question: "Sự ra đời của Thiền phái Trúc Lâm Yên Tử do vua Trần Nhân Tông sáng lập cuối thế kỉ XIII phản ánh xu hướng phát triển nào của Phật giáo Đại Việt?",
+        options: [
+          "Thống nhất các dòng thiền trong nước thành một giáo hội mang đậm bản sắc dân tộc, gắn tu hành với tinh thần nhập thế 'Hộ quốc an dân' và trách nhiệm với cộng đồng",
+          "Tách rời hoàn toàn hoạt động tôn giáo khỏi đời sống chính trị – xã hội của đất nước để hướng tới lối tu hành ẩn dật tuyệt đối ở vùng rừng núi hẻo lánh",
+          "Bài trừ toàn bộ tư tưởng Nho giáo và Đạo giáo nhằm xác lập vị thế độc tôn tuyệt đối của Phật giáo trong hệ thống thi cử tuyển chọn quan lại triều Trần",
+          "Sao chép nguyên vẹn giáo lí của Phật giáo Ấn Độ cổ đại mà không có bất kì sự điều chỉnh nào phù hợp với tín ngưỡng dân gian truyền thống của người Việt"
+        ],
+        answer: 0,
+        explanation: "Thiền phái Trúc Lâm Yên Tử là đỉnh cao của quá trình Việt hóa Phật giáo, kết hợp hài hòa đạo và đời."
+      },
+      {
+        id: 15,
+        grade: "Lớp 7",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Khởi nghĩa Lam Sơn (1418–1427)",
+        question: "Việc Lê Lợi và Nguyễn Trãi quyết định mở 'Hội thề Đông Quan' (tháng 12-1427) và cấp thuyền, ngựa, lương thảo cho hàng vạn tàn binh nhà Minh rút về nước thể hiện tầm nhìn chiến lược nào?",
+        options: [
+          "Kết hợp sức mạnh quân sự với nghệ thuật ngoại giao tâm công nhằm dập tắt ý chí phục thù của triều đình nhà Minh, giữ thể diện cho nước lớn để đổi lấy nền hòa bình bền vững cho Đại Việt",
+          "Do lực lượng nghĩa quân Lam Sơn đã cạn kiệt hoàn toàn lương thực và vũ khí sau trận Chi Lăng – Xương Giang nên buộc phải nhân nhượng để tránh bị phản công",
+          "Thực hiện điều khoản bắt buộc trong hiệp ước hòa bình do sứ thần nhà Minh áp đặt nhằm đổi lấy việc triều đình phương Bắc công nhận ngôi vua của Lê Lợi",
+          "Nhằm mục đích biến số tàn binh nhà Minh này thành lực lượng lính đánh thuê bảo vệ biên giới phía Nam của Đại Việt trước các cuộc xung đột khu vực"
+        ],
+        answer: 0,
+        explanation: "Tư tưởng 'Lấy chí nhân để thay cường bạo' giúp chấm dứt chiến tranh êm thấm, tránh mối họa trả thù về sau."
+      },
+      {
+        id: 16,
+        grade: "Lớp 7",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Đại Việt thời Lê sơ (thế kỉ XV)",
+        question: "Chính sách 'quân điền' được ban hành dưới thời Lê sơ (hoàn thiện dưới thời vua Lê Thánh Tông) có tác động kinh tế – xã hội quan trọng nhất là gì?",
+        options: [
+          "Chia định kì ruộng đất công làng xã cho các hạng dân đinh nhằm khôi phục sản xuất nông nghiệp, ổn định đời sống nông dân và củng cố cơ sở kinh tế cho nhà nước quân chủ trung ương tập quyền",
+          "Tịch thu toàn bộ ruộng đất tư hữu của tầng lớp địa chủ và quan lại quý tộc để chia đều vĩnh viễn cho nông dân nghèo không phải nộp thuế cho nhà nước",
+          "Xóa bỏ hoàn toàn chế độ sở hữu công cộng của công xã nông thôn để chuyển toàn bộ ruộng đất cả nước sang hình thức trang trại tư nhân quy mô lớn",
+          "Giao toàn bộ quyền phân chia và thu thuế ruộng đất cho các hội đồng bô lão tự quản mà không chịu sự kiểm soát của quan lại triều đình"
+        ],
+        answer: 0,
+        explanation: "Bẫy B sai vì chính sách quân điền chỉ chia ruộng đất công làng xã, vẫn thừa nhận sở hữu ruộng tư."
+      },
+
+      // -------------------- LỊCH SỬ LỚP 8 (CẬN ĐẠI THẾ GIỚI & VIỆT NAM XVI–XIX) --------------------
+      {
+        id: 17,
+        grade: "Lớp 8",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Cách mạng tư sản Anh & Pháp",
+        question: "So sánh Cách mạng tư sản Anh (1642–1688) với Cách mạng tư sản Pháp (1789–1794), điểm khác biệt căn bản về động lực và mức độ triệt để xuất phát từ nguyên nhân nào?",
+        options: [
+          "Cách mạng Anh do liên minh tư sản – quý tộc mới lãnh đạo mang tính thỏa hiệp với phong kiến; còn Cách mạng Pháp có sự tham gia quyết liệt của quần chúng nhân dân đẩy cách mạng tới đỉnh cao chuyên chính dân chủ",
+          "Cách mạng Anh giải quyết triệt để vấn đề ruộng đất cho toàn bộ nông dân nghèo; còn Cách mạng Pháp duy trì nguyên vẹn chế độ quân chủ chuyên chế của dòng họ Buốc-bông",
+          "Cách mạng Anh diễn ra hoàn toàn bằng con đường cải cách hòa bình không đổ máu; còn Cách mạng Pháp chỉ là cuộc đảo chính cung đình của tầng lớp tăng lữ",
+          "Cách mạng Anh xóa bỏ hoàn toàn chế độ tư hữu tư bản chủ nghĩa; còn Cách mạng Pháp thiết lập nền chuyên chính vô sản đầu tiên trên thế giới"
+        ],
+        answer: 0,
+        explanation: "Chính sự liên minh giữa tư sản với quần chúng nhân dân (đỉnh cao là phái Gia-cô-banh) đã làm nên tính chất triệt để của Cách mạng tư sản Pháp 1789."
+      },
+      {
+        id: 18,
+        grade: "Lớp 8",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ",
+        question: "Bản Tuyên ngôn Độc lập của nước Mỹ (4-7-1776) tuy khẳng định mọi người sinh ra đều có quyền bình đẳng và quyền mưu cầu hạnh phúc nhưng vẫn bộc lộ mâu thuẫn giai cấp sâu sắc nào?",
+        options: [
+          "Vẫn duy trì chế độ chiếm hữu nô lệ da đen ở các bang miền Nam và không thừa nhận quyền lợi chính trị, quyền sở hữu đất đai của người bản địa da đỏ cũng như phụ nữ",
+          "Tuyên bố khôi phục quyền cai trị tối cao của Nghị viện và Quốc vương nước Anh đối với các hoạt động ngoại thương của 13 bang thuộc địa",
+          "Xóa bỏ hoàn toàn quyền tự do kinh doanh tư nhân và thiết lập chế độ phân phối lương thực bao cấp tập trung trên toàn bộ lãnh thổ liên bang",
+          "Cấm đoán tuyệt đối việc bầu cử Tổng thống và cơ quan lập pháp theo nguyên tắc nhiệm kì trong khuôn khổ Hiến pháp năm 1787"
+        ],
+        answer: 0,
+        explanation: "Cuộc cách mạng tư sản Mỹ giải phóng dân tộc khỏi ách thuộc địa Anh và mở đường cho CNTB phát triển, nhưng vẫn duy trì chế độ nô lệ (phải đến Nội chiến 1861–1865 mới xóa bỏ)."
+      },
+      {
+        id: 19,
+        grade: "Lớp 8",
+        difficulty: "Vận dụng cao",
+        topic: "Công xã Pa-ri (1871)",
+        question: "Vì sao Công xã Pa-ri (tồn tại 72 ngày từ 18-3 đến 28-5-1871) được đánh giá là 'nhà nước kiểu mới – nhà nước của dân, do dân và vì dân' đầu tiên trong lịch sử nhân loại?",
+        options: [
+          "Đập tan bộ máy nhà nước tư sản cũ, thành lập Hội đồng Công xã do phổ thông đầu phiếu bầu ra, bãi bỏ quân đội và cảnh sát thường trực, tách nhà thờ khỏi trường học và giao xí nghiệp cho công nhân quản lí",
+          "Thiết lập thành công chế độ xã hội chủ nghĩa trên toàn bộ lãnh thổ nước Pháp và đánh bại hoàn toàn liên minh quân sự của đế chế Đức",
+          "Thực hiện liên minh chặt chẽ với chính phủ vệ quốc của Chi-e tại Véc-xai để chia sẻ quyền lực lập pháp và quản lí Ngân hàng Nhà nước Pháp",
+          "Duy trì nguyên vẹn hệ thống quan lại hành chính cũ của Đế chế thứ hai nhằm bảo đảm sự ổn định trật tự xã hội tại thủ đô Pa-ri"
+        ],
+        answer: 0,
+        explanation: "Công xã Pa-ri là hình ảnh thu nhỏ của chuyên chính vô sản; bài học xương máu của nó là chưa kiên quyết trấn áp phản cách mạng ở Véc-xai và chưa tịch thu Ngân hàng Pháp."
+      },
+      {
+        id: 20,
+        grade: "Lớp 8",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Duy tân Minh Trị ở Nhật Bản (1868)",
+        question: "Tính chất 'một cuộc cách mạng tư sản không triệt để' của cuộc Duy tân Minh Trị ở Nhật Bản (từ năm 1868) được thể hiện rõ nhất ở đặc điểm chính trị – xã hội nào?",
+        options: [
+          "Mở đường cho chủ nghĩa tư bản phát triển mạnh mẽ nhưng vẫn duy trì quyền lực tối cao của Thiên hoàng, bảo lưu nhiều tàn dư phong kiến trong quan hệ ruộng đất và sớm chuyển sang chủ nghĩa đế quốc xâm lược",
+          "Thất bại hoàn toàn trước sự phản công của chế độ Mạc phủ Tô-ku-ga-oa khiến Nhật Bản rơi vào tình trạng thuộc địa nửa phong kiến của các nước phương Tây",
+          "Lật đổ hoàn toàn ngôi vị Thiên hoàng để thiết lập chế độ cộng hòa đại nghị với quyền phổ thông đầu phiếu bình đẳng cho mọi tầng lớp nông dân và công nhân",
+          "Xóa bỏ toàn bộ các tập đoàn tư bản độc quyền gia đình trị (Dai-bát-xư) và quốc hữu hóa toàn bộ hệ thống công nghiệp nặng dưới sự quản lí của công đoàn"
+        ],
+        answer: 0,
+        explanation: "Duy tân Minh Trị do liên minh quý tộc tư sản hóa và tư sản thực hiện từ trên xuống nên giữ lại ngôi Thiên hoàng và tàn dư phong kiến."
+      },
+      {
+        id: 21,
+        grade: "Lớp 8",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Kinh tế – Đô thị Đại Việt thế kỉ XVI – XVIII",
+        question: "Nguyên nhân chủ yếu dẫn tới sự suy tàn của các đô thị – thương cảng sầm uất như Phố Hiến (Đàng Ngoài) và Hội An (Đàng Trong) vào nửa sau thế kỉ XVIII là gì?",
+        options: [
+          "Chính sách hạn chế ngoại thương của các chính quyền phong kiến Trịnh – Nguyễn, sự cạn kiệt nguồn hàng xuất khẩu truyền thống và những biến động chiến tranh kéo dài cuối thế kỉ XVIII",
+          "Sự xâm lược và phong tỏa đường biển toàn diện của hạm đội thực dân Pháp ngay từ những năm 1750 khiến tàu buôn nước ngoài không thể cập cảng",
+          "Việc triều đình phong kiến bãi bỏ hoàn toàn tiền tệ kim loại để quay trở lại hình thức trao đổi hàng lấy hàng trực tiếp trên toàn quốc",
+          "Sự dịch chuyển toàn bộ hoạt động thương mại đường biển sang các cảng biển ở vùng núi cao phía Tây Bắc"
+        ],
+        answer: 0,
+        explanation: "Bẫy B lùi thời điểm Pháp xâm lược (1858) về thế kỉ XVIII. Nguyên nhân thực sự là chính sách kiểm soát ngoại thương ngặt nghèo của chúa Trịnh, chúa Nguyễn và khủng hoảng xã hội cuối thế kỉ XVIII."
+      },
+      {
+        id: 22,
+        grade: "Lớp 8",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Việt Nam kháng chiến chống Pháp (1858–1884)",
+        question: "Điểm giống nhau về thái độ chính trị của triều đình nhà Nguyễn khi kí Hiệp ước Nhâm Tuất (1862) và Hiệp ước Giáp Tuất (1874) là gì?",
+        options: [
+          "Đều xuất phát từ tư tưởng 'thủ để hòa', ảo tưởng vào con đường thương thuyết để chuộc lại đất đã mất nên từng bước nhượng bộ chủ quyền lãnh thổ và kìm hãm phong trào kháng chiến của nhân dân",
+          "Đều được kí kết trên thế thắng sau khi quân đội triều đình đã tiêu diệt toàn bộ lực lượng viễn chinh Pháp tại Gia Định và thành Hà Nội",
+          "Đều chính thức thừa nhận quyền bảo hộ toàn diện của thực dân Pháp trên toàn bộ lãnh thổ Việt Nam từ Nam chí Bắc",
+          "Đều quy định việc thực dân Pháp phải rút hết quân đội khỏi sáu tỉnh Nam Kì để trao trả quyền tự trị hoàn toàn cho triều đình Huế"
+        ],
+        answer: 0,
+        explanation: "Bẫy C thuộc về Hiệp ước Hác-măng (1883) và Pa-tơ-nốt (1884). Năm 1862 cắt 3 tỉnh miền Đông, năm 1874 thừa nhận 6 tỉnh Nam Kì thuộc Pháp để đổi lấy việc Pháp rút khỏi Bắc Kì lần 1."
+      },
+      {
+        id: 23,
+        grade: "Lớp 8",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Phong trào Cần Vương (1885–1896)",
+        question: "So với giai đoạn 1885–1888, phong trào Cần Vương trong giai đoạn 1888–1896 có sự chuyển biến quan trọng nào về địa bàn, lực lượng lãnh đạo và tính chất đấu tranh?",
+        options: [
+          "Không còn sự chỉ huy trực tiếp của triều đình kháng chiến Hàm Nghi, quy tụ thành các cuộc khởi nghĩa lớn có trình độ tổ chức cao ở vùng trung du và miền núi Bắc Kì, Bắc Trung Kì (tiêu biểu là Hương Khê)",
+          "Mở rộng địa bàn hoạt động chủ yếu vào các đô thị lớn ở Nam Kì dưới sự lãnh đạo trực tiếp của giai cấp tư sản dân tộc và đội ngũ trí thức Tây học",
+          "Chuyển từ hình thức khởi nghĩa vũ trang sang đấu tranh nghị trường và gửi yêu sách đòi thực dân Pháp thực hiện cải cách dân chủ",
+          "Nhận được sự chi viện trực tiếp về vũ khí hiện đại từ triều đình nhà Thanh theo điều khoản của Hiệp ước Thiên Tân năm 1885"
+        ],
+        answer: 0,
+        explanation: "Cuối năm 1888 vua Hàm Nghi bị bắt, nhưng phong trào không tắt mà quy tụ thành những trung tâm lớn với trình độ tác chiến cao như khởi nghĩa Hương Khê (Phan Đình Phùng – Cao Thắng)."
+      },
+
+      // -------------------- LỊCH SỬ LỚP 9 (THẾ GIỚI HIỆN ĐẠI & VIỆT NAM 1919–1945) --------------------
+      {
+        id: 24,
+        grade: "Lớp 9",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Trật tự Véc-xai – Oa-sinh-tơn (1919–1922)",
+        question: "Vì sao 'Trật tự thế giới Véc-xai – Oa-sinh-tơn' được thiết lập sau Chiến tranh thế giới thứ nhất lại chứa đựng mầm mống của một cuộc chiến tranh thế giới mới ngay từ khi mới hình thành?",
+        options: [
+          "Phản ánh tương quan lực lượng tạm thời và áp đặt những điều khoản bất bình đẳng nặng nề lên các nước bại trận (đặc biệt là Đức), đồng thời tạo ra mâu thuẫn sâu sắc giữa các nước thắng trận về quyền lợi thuộc địa",
+          "Vì trật tự này trao toàn bộ quyền chi phối Hội Quốc Liên cho nước Đức và Liên Xô nên các nước Anh, Pháp, Mỹ không thể kiểm soát an ninh châu Âu",
+          "Vì các điều ước tại Véc-xai đã xóa bỏ hoàn toàn hệ thống thuộc địa trên toàn thế giới khiến các cường quốc tư bản mất hết thị trường tiêu thụ",
+          "Vì trật tự này quy định giải trừ quân bị triệt để đối với tất cả các cường quốc trên thế giới khiến không quốc gia nào có lực lượng phòng vệ"
+        ],
+        answer: 0,
+        explanation: "Sự áp đặt tàn khốc của Hòa ước Véc-xai lên nước Đức tạo tâm lí phục thù dân tộc cực đoan, là mảnh đất màu mỡ cho chủ nghĩa phát xít Hít-le trỗi dậy."
+      },
+      {
+        id: 25,
+        grade: "Lớp 9",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Chính sách Kinh tế Mới (NEP) ở nước Nga Xô viết (1921)",
+        question: "Điểm đột phá về tư duy kinh tế của V.I. Lê-nin trong 'Chính sách Kinh tế Mới' (NEP, tháng 3-1921) so với 'Chính sách Cộng sản thời chiến' trước đó là gì?",
+        options: [
+          "Thay chế độ trưng thu lương thực thừa bằng thuế lương thực cố định, cho phép tự do buôn bán, khôi phục kinh tế nhiều thành phần và thu hút tư bản nước ngoài dưới sự kiểm soát của Nhà nước vô sản",
+          "Xóa bỏ hoàn toàn quan hệ hàng hóa – tiền tệ, thực hiện chế độ lao động cưỡng bức và quốc hữu hóa toàn bộ các cơ sở sản xuất tiểu thủ công nghiệp",
+          "Từ bỏ hoàn toàn định hướng xã hội chủ nghĩa để khôi phục nguyên vẹn chế độ tư hữu tư bản chủ nghĩa và quyền sở hữu ruộng đất của địa chủ Nga hoàng",
+          "Tập trung toàn bộ nguồn vốn đầu tư vào phát triển công nghiệp nặng quy mô lớn bằng biện pháp kế hoạch hóa tập trung mệnh lệnh hành chính"
+        ],
+        answer: 0,
+        explanation: "Bẫy B là nội dung của Chính sách Cộng sản thời chiến; Bẫy D là công nghiệp hóa thời kì sau NEP. NEP là bước lùi tạm thời cần thiết để phát triển kinh tế hàng hóa quá độ lên CNXH."
+      },
+      {
+        id: 26,
+        grade: "Lớp 9",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Chiến tranh thế giới thứ hai (1939–1945)",
+        question: "Thái độ dung dưỡng, nhượng bộ chủ nghĩa phát xít của chính phủ Anh, Pháp tại Hội nghị Muy-ních (tháng 9-1938) xuất phát từ tính toán chiến lược sâu xa nào?",
+        options: [
+          "Lo sợ chủ nghĩa cộng sản hơn chủ nghĩa phát xít nên muốn đẩy mũi nhọn tiến công của phát xít Đức về phía Đông để tiêu diệt nhà nước xã hội chủ nghĩa Liên Xô",
+          "Do quân đội Anh và Pháp đã bị phát xít Đức đánh bại hoàn toàn trên mặt trận Tây Âu từ mùa xuân năm 1938 nên buộc phải kí hiệp ước đầu hàng",
+          "Nhằm mục đích thành lập một liên minh quân sự ba bên Anh – Pháp – Đức để hỗ trợ Tiệp Khắc bảo vệ toàn vẹn vùng lãnh thổ Xuy-đét",
+          "Do chính sách biệt lập tuyệt đối của Mỹ buộc Anh và Pháp phải giải thể toàn bộ lực lượng lục quân và hải quân ở châu Âu"
+        ],
+        answer: 0,
+        explanation: "Hội nghị Muy-ních là đỉnh cao của chính sách dung dưỡng phát xít hòng 'mượn tay Đức đánh Liên Xô', nhưng rốt cuộc Đức lại đánh Tây Âu trước."
+      },
+      {
+        id: 27,
+        grade: "Lớp 9",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Cuộc khai thác thuộc địa lần thứ hai của Pháp ở Việt Nam (1919–1929)",
+        question: "Hệ quả xã hội quan trọng nhất của cuộc khai thác thuộc địa lần thứ hai của thực dân Pháp đối với sự phát triển của phong trào yêu nước Việt Nam những năm 20 thế kỉ XX là gì?",
+        options: [
+          "Làm phân hóa sâu sắc các giai cấp cũ và sản sinh các giai cấp, tầng lớp mới (công nhân phát triển nhanh về số lượng và chất lượng, tư sản dân tộc, tiểu tư sản trí thức), tạo cơ sở xã hội tiếp thu các luồng tư tưởng cứu nước mới",
+          "Xóa bỏ hoàn toàn phương thức bóc lột phong kiến ở nông thôn để biến Việt Nam thành một nước tư bản công nghiệp phát triển đồng đều ở cả ba kì",
+          "Làm cho giai cấp địa chủ phong kiến trở thành lực lượng lãnh đạo duy nhất đủ khả năng tập hợp toàn dân tộc đấu tranh giành độc lập hoàn toàn",
+          "Giải quyết triệt để mâu thuẫn giữa toàn thể dân tộc Việt Nam với thực dân Pháp thông qua việc mở rộng quyền tham chính cho trí thức bản địa"
+        ],
+        answer: 0,
+        explanation: "Sự chuyển biến cơ cấu kinh tế – xã hội tạo ra các lực lượng xã hội mới cho cả hai khuynh hướng dân chủ tư sản và vô sản."
+      },
+      {
+        id: 28,
+        grade: "Lớp 9",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Hội Việt Nam Cách mạng Thanh niên & Tân Việt Cách mạng Đảng",
+        question: "Vai trò lịch sử nổi bật nhất của 'Hội Việt Nam Cách mạng Thanh niên' (thành lập tháng 6-1925) trong tiến trình vận động thành lập Đảng Cộng sản Việt Nam là gì?",
+        options: [
+          "Truyền bá lí luận cách mạng giải phóng dân tộc theo khuynh hướng vô sản vào phong trào công nhân và phong trào yêu nước thông qua đào tạo cán bộ, báo Thanh niên, tác phẩm Đường Kách mệnh và phong trào 'vô sản hóa'",
+          "Trực tiếp lãnh đạo cuộc Tổng khởi nghĩa vũ trang giành chính quyền trên toàn quốc và ban hành bản Cương lĩnh chính trị đầu tiên của Đảng",
+          "Thống nhất ba tổ chức cộng sản trong nước thành một chính đảng duy nhất ngay tại hội nghị thành lập hội ở Quảng Châu (Trung Quốc)",
+          "Tổ chức các cuộc ám sát cá nhân nhằm tiêu diệt toàn bộ bộ máy quan lại cấp cao của Phủ Toàn quyền Đông Dương tại Hà Nội"
+        ],
+        answer: 0,
+        explanation: "Hội Việt Nam Cách mạng Thanh niên là tổ chức tiền thân trực tiếp chuẩn bị về tư tưởng, chính trị và tổ chức cho sự ra đời của Đảng năm 1930."
+      },
+      {
+        id: 29,
+        grade: "Lớp 9",
+        difficulty: "Siêu bẫy HSG",
+        topic: "So sánh Cương lĩnh chính trị đầu tiên (2-1930) & Luận cương chính trị (10-1930)",
+        question: "Điểm khác biệt cốt lõi mang tính nguyên tắc giữa 'Cương lĩnh chính trị đầu tiên' (2-1930) của Nguyễn Ái Quốc với 'Luận cương chính trị' (10-1930) của Trần Phú là gì?",
+        options: [
+          "Cương lĩnh đặt nhiệm vụ giải phóng dân tộc lên hàng đầu và chủ trương đoàn kết mọi lực lượng yêu nước; còn Luận cương nặng về đấu tranh giai cấp, cách mạng ruộng đất và chưa đánh giá đúng khả năng cách mạng của tiểu tư sản, tư sản dân tộc, trung tiểu địa chủ",
+          "Cương lĩnh xác định phương hướng đi lên chủ nghĩa tư bản dân chủ; còn Luận cương xác định con đường cách mạng vô sản gắn với Quốc tế Cộng sản",
+          "Cương lĩnh chỉ tập trung vào phương pháp đấu tranh nghị trường hòa bình; còn Luận cương chủ trương phát động ngay tổng khởi nghĩa vũ trang năm 1930",
+          "Cương lĩnh xác định động lực cách mạng chỉ gồm giai cấp công nhân; còn Luận cương chủ trương liên minh với toàn bộ giai cấp địa chủ phong kiến"
+        ],
+        answer: 0,
+        explanation: "Đây là câu hỏi phân hóa kinh điển: sự khác biệt nằm ở việc xác định mâu thuẫn chủ yếu (dân tộc vs giai cấp) và đánh giá thái độ chính trị của các tầng lớp trung gian."
+      },
+      {
+        id: 30,
+        grade: "Lớp 9",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Phong trào dân chủ 1936–1939",
+        question: "Vì sao trong giai đoạn 1936–1939, Đảng Cộng sản Đông Dương lại tạm gác khẩu hiệu 'Đánh đổ đế quốc Pháp, Đông Dương hoàn toàn độc lập' và 'Tịch thu ruộng đất của địa chủ chia cho dân cày'?",
+        options: [
+          "Để tập trung mũi nhọn đấu tranh vào kẻ thù nguy hiểm trước mắt là bọn phản động thuộc địa và tay sai không chịu thi hành chính sách tiến bộ của Mặt trận Nhân dân Pháp, qua đó tập hợp mặt trận dân chủ rộng rãi",
+          "Vì Đảng đã từ bỏ mục tiêu chiến lược giải phóng dân tộc và cách mạng ruộng đất để chuyển sang con đường cải lương thỏa hiệp với chính quyền thực dân",
+          "Vì thực dân Pháp tại Đông Dương đã tự nguyện trao trả độc lập dân tộc và chia lại toàn bộ ruộng đất công cho nông dân Việt Nam từ năm 1936",
+          "Vì tình hình thế giới hoàn toàn hòa bình, không còn nguy cơ chiến tranh phát xít đe dọa an ninh của nhân dân Đông Dương và thế giới"
+        ],
+        answer: 0,
+        explanation: "Tạm gác khẩu hiệu chiến lược chứ không từ bỏ mục tiêu chiến lược—đó là sự vận dụng sách lược mềm dẻo phù hợp với kẻ thù trực tiếp trước mắt."
+      },
+      {
+        id: 31,
+        grade: "Lớp 9",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Cách mạng tháng Tám năm 1945",
+        question: "Điểm đặc sắc về nghệ thuật kết hợp đấu tranh chính trị và đấu tranh vũ trang trong Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam được thể hiện như thế nào?",
+        options: [
+          "Lực lượng chính trị của quần chúng giữ vai trò quyết định, lực lượng vũ trang giữ vai trò xung kích hỗ trợ; kết hợp nổi dậy đồng loạt ở cả nông thôn và thành thị, trong đó thắng lợi ở các đô thị lớn có ý nghĩa quyết định",
+          "Chỉ sử dụng lực lượng quân đội chính quy tiến hành các chiến dịch công kiên quy mô lớn đánh chiếm từng căn cứ quân sự của phát xít Nhật suốt nhiều tháng",
+          "Chỉ tiến hành khởi nghĩa ở các vùng căn cứ địa miền núi rồi bao vây kinh tế buộc chính quyền tay sai ở các đô thị tự động giải tán sau một năm",
+          "Lực lượng vũ trang giữ vai trò quyết định duy nhất trong khi quần chúng nhân dân chỉ tham gia mít tinh biểu dương lực lượng sau khi chính quyền đã được thiết lập"
+        ],
+        answer: 0,
+        explanation: "Trong Cách mạng tháng Tám 1945, lực lượng chính trị quần chúng là lực lượng cơ bản, quyết định; khởi nghĩa nổ ra đồng thời ở nông thôn và thành thị nhưng giành chính quyền ở Hà Nội, Huế, Sài Gòn có tác động quyết định cục diện cả nước."
+      },
+
+      // -------------------- LỊCH SỬ LỚP 10 (SỬ HỌC & VĂN MINH THẾ GIỚI – VIỆT NAM) --------------------
+      {
+        id: 32,
+        grade: "Lớp 10",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Tri thức lịch sử & Nhận thức lịch sử",
+        question: "Vì sao đối với cùng một sự kiện lịch sử đã diễn ra trong quá khứ, các nhà sử học ở những thời đại khác nhau lại có thể đưa ra những nhận thức và đánh giá khác nhau?",
+        options: [
+          "Do hiện thực lịch sử tồn tại khách quan nhưng nhận thức lịch sử phụ thuộc vào nguồn sử liệu được phát hiện mới, phương pháp tiếp cận khoa học, thế giới quan và góc nhìn của chủ thể nghiên cứu",
+          "Do bản thân hiện thực lịch sử trong quá khứ luôn tự biến đổi không ngừng theo nhu cầu chính trị và xu hướng phát triển của xã hội đương đại",
+          "Do khoa học lịch sử không có bất kì tiêu chuẩn khách quan nào để kiểm chứng tính xác thực của các nguồn sử liệu thành văn và hiện vật khảo cổ",
+          "Do mọi công trình sử học đều chỉ dựa trên trí tưởng tượng văn học của người viết mà không chịu sự ràng buộc của quy luật khách quan"
+        ],
+        answer: 0,
+        explanation: "Hiện thực lịch sử là duy nhất và bất biến; nhận thức lịch sử mang tính chủ quan – khách quan biện chứng và ngày càng sâu sắc hơn."
+      },
+      {
+        id: 33,
+        grade: "Lớp 10",
+        difficulty: "Vận dụng cao",
+        topic: "Bảo tồn và phát huy giá trị di sản văn hóa",
+        question: "Mối quan hệ biện chứng giữa 'bảo tồn di sản văn hóa' và 'phát triển kinh tế – du lịch bền vững' được giải quyết đúng đắn theo nguyên tắc nào?",
+        options: [
+          "Bảo tồn nguyên vẹn giá trị gốc và tính chân xác của di sản làm nền tảng cho phát triển du lịch, đồng thời lấy nguồn lực từ phát triển kinh tế – du lịch để tái đầu tư cho công tác bảo tồn",
+          "Ưu tiên tối đa việc xây dựng mới các công trình thương mại hiện đại bên trong vùng lõi di sản để thu hút lượng khách du lịch đông nhất trong thời gian ngắn",
+          "Đóng cửa tuyệt đối các khu di tích lịch sử – văn hóa và cấm mọi hoạt động tham quan, nghiên cứu nhằm tránh tác động của con người lên hiện vật gốc",
+          "Thay thế toàn bộ các giá trị văn hóa phi vật thể truyền thống bằng các loại hình giải trí hiện đại để phù hợp với thị hiếu của du khách quốc tế"
+        ],
+        answer: 0,
+        explanation: "Nguyên tắc bảo tồn bền vững đòi hỏi giữ gìn yếu tố gốc cấu thành di tích và gắn di sản với sinh kế cộng đồng."
+      },
+      {
+        id: 34,
+        grade: "Lớp 10",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Văn minh Ai Cập – Lưỡng Hà – Ấn Độ – Trung Hoa cổ đại",
+        question: "Điểm khác biệt tiêu biểu về định hướng phát triển khoa học tự nhiên giữa văn minh Ai Cập cổ đại với văn minh Lưỡng Hà cổ đại bắt nguồn từ nhu cầu thực tiễn nào?",
+        options: [
+          "Người Ai Cập giỏi về hình học và y học (ướp xác) gắn với việc đo đạc lại ruộng đất sau mùa nước sông Nin dâng; người Lưỡng Hà giỏi về số học (hệ đếm cơ số 60) và thiên văn học gắn với thương mại và lịch pháp",
+          "Người Ai Cập chỉ nghiên cứu triết học trừu tượng mà không ứng dụng toán học vào xây dựng; người Lưỡng Hà phát minh ra la bàn từ tính và kĩ thuật làm giấy từ vỏ cây",
+          "Người Ai Cập sáng tạo ra chữ số 0 và hệ thập phân hoàn chỉnh; người Lưỡng Hà phát minh ra máy đo địa chấn và thuyết nhật tâm trong thiên văn học",
+          "Cả hai nền văn minh đều chỉ phát triển duy nhất lĩnh vực thần học mà không đạt được bất kì thành tựu nào về toán học hay thiên văn học"
+        ],
+        answer: 0,
+        explanation: "Bẫy B & C cài thành tựu của Trung Hoa (giấy, la bàn, địa chấn) và Ấn Độ (số 0) vào Ai Cập – Lưỡng Hà."
+      },
+      {
+        id: 35,
+        grade: "Lớp 10",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Các cuộc Cách mạng công nghiệp thời cận – hiện đại",
+        question: "So sánh tác động xã hội của Cách mạng công nghiệp lần thứ nhất và thứ hai với Cách mạng công nghiệp lần thứ ba và thứ tư, xu hướng chuyển dịch cơ cấu lao động nổi bật nhất là gì?",
+        options: [
+          "Từ lao động nông nghiệp chuyển sang lao động công nghiệp cơ khí rồi dịch chuyển mạnh mẽ sang lao động tri thức, dịch vụ công nghệ cao đòi hỏi năng lực sáng tạo và thích ứng liên tục",
+          "Từ lao động trí óc chuyển ngược trở lại lao động thủ công giản đơn trong các công trường thủ công phân tán ở vùng nông thôn",
+          "Xóa bỏ hoàn toàn nhu cầu đào tạo chuyên môn kĩ thuật do hệ thống tự động hóa đã thay thế toàn bộ vai trò quản lí và sáng tạo của con người",
+          "Tăng tỉ trọng lao động nông nghiệp truyền thống lên mức áp đảo nhằm đáp ứng nhu cầu nguyên liệu thô cho các nhà máy chạy bằng động cơ hơi nước"
+        ],
+        answer: 0,
+        explanation: "Cách mạng công nghiệp 3.0 và 4.0 thúc đẩy kinh tế tri thức, khiến lao động giản đơn bị thay thế và đề cao nguồn nhân lực chất lượng cao."
+      },
+      {
+        id: 36,
+        grade: "Lớp 10",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Văn minh Đại Việt (thế kỉ X – XIX)",
+        question: "Đặc trưng nổi bật nhất trong quá trình tiếp thu tinh hoa văn hóa bên ngoài (Nho giáo, Phật giáo, Đạo giáo, văn hóa phương Tây) của văn minh Đại Việt là gì?",
+        options: [
+          "Tiếp thu có chọn lọc trên nền tảng văn hóa bản địa lâu đời, cải biến và Việt hóa các yếu tố ngoại sinh để phục vụ lợi ích độc lập dân tộc và đời sống nhân dân",
+          "Tiếp nhận nguyên xi toàn bộ hệ thống tư tưởng và thiết chế chính trị của nước ngoài mà không có bất kì sự điều chỉnh nào phù hợp với thực tiễn đất nước",
+          "Bài trừ cực đoan mọi tôn giáo và học thuyết ngoại nhập nhằm giữ gìn sự thuần khiết tuyệt đối của tín ngưỡng thời kì Văn Lang – Âu Lạc",
+          "Thay thế hoàn toàn ngôn ngữ nói của người Việt bằng chữ Hán và chữ La-tinh trong mọi sinh hoạt văn hóa dân gian của cộng đồng làng xã"
+        ],
+        answer: 0,
+        explanation: "Năng lực 'tiếp biến văn hóa' (acculturation) chủ động là bí quyết giúp văn minh Đại Việt vừa phong phú vừa giữ vững cốt cách dân tộc."
+      },
+
+      // -------------------- LỊCH SỬ LỚP 11 (CHUYÊN SÂU CHƯƠNG TRÌNH MỚI) --------------------
+      {
+        id: 37,
+        grade: "Lớp 11",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Cách mạng tư sản & Sự phát triển của chủ nghĩa tư bản",
+        question: "Khái niệm 'Chủ nghĩa tư bản độc quyền' xuất hiện từ cuối thế kỉ XIX – đầu thế kỉ XX phản ánh sự biến đổi căn bản nào trong phương thức vận hành của nền kinh tế tư bản chủ nghĩa?",
+        options: [
+          "Sự tích tụ và tập trung sản xuất, tư bản đạt trình độ cao hình thành các tổ chức độc quyền (Các-ten, Xanh-đi-ca, Tờ-rớt) chi phối đời sống kinh tế và kết hợp với quyền lực nhà nước tạo nên chủ nghĩa đế quốc",
+          "Sự xóa bỏ hoàn toàn cạnh tranh thị trường để chuyển sang nền kinh tế kế hoạch hóa tập trung do giai cấp công nhân trực tiếp quản lí ở các nước Tây Âu",
+          "Sự phân tán các xí nghiệp công nghiệp quy mô lớn trở lại thành các xưởng sản xuất thủ công gia đình nhằm giảm chi phí nhân công và nguyên liệu",
+          "Việc các nước tư bản phát triển tự nguyện từ bỏ thị trường thuộc địa để tập trung đầu tư phát triển nông nghiệp tự cung tự cấp trong nước"
+        ],
+        answer: 0,
+        explanation: "Chủ nghĩa tư bản chuyển từ giai đoạn tự do cạnh tranh sang độc quyền (chủ nghĩa đế quốc) gắn liền với sự hình thành tư bản tài chính và xuất khẩu tư bản."
+      },
+      {
+        id: 38,
+        grade: "Lớp 11",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Chủ nghĩa tư bản hiện đại",
+        question: "Vì sao dù đã có những bước điều chỉnh quan trọng về phúc lợi xã hội, quản trị doanh nghiệp và ứng dụng khoa học – công nghệ, 'chủ nghĩa tư bản hiện đại' vẫn không thể khắc phục được các cuộc khủng hoảng kinh tế – tài chính mang tính chu kì?",
+        options: [
+          "Vì mâu thuẫn cơ bản giữa tính chất xã hội hóa ngày càng cao của lực lượng sản xuất với chế độ chiếm hữu tư nhân tư bản chủ nghĩa về tư liệu sản xuất vẫn tồn tại nguyên vẹn",
+          "Vì các nhà nước tư bản hiện đại đã chấm dứt hoàn toàn mọi biện pháp điều tiết kinh tế vĩ mô và quay trở lại mô hình tự do cạnh tranh hoang dã thế kỉ XVIII",
+          "Vì chủ nghĩa tư bản hiện đại hoàn toàn không ứng dụng các thành tựu của cuộc Cách mạng công nghiệp lần thứ ba và thứ tư vào quá trình sản xuất",
+          "Vì toàn bộ các tập đoàn xuyên quốc gia đều đã được quốc hữu hóa và chuyển giao quyền sở hữu cho các tổ chức công đoàn quốc tế"
+        ],
+        answer: 0,
+        explanation: "Đây là luận điểm cốt lõi trong chuyên đề Chủ nghĩa tư bản hiện đại (Lịch sử 11): sự tự điều chỉnh chỉ làm dịu tạm thời chứ không xóa bỏ được mâu thuẫn nội tại."
+      },
+      {
+        id: 39,
+        grade: "Lớp 11",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Sự hình thành Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (1922)",
+        question: "Việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết vào tháng 12-1922 dựa trên tư tưởng chỉ đạo đúng đắn nào của V.I. Lê-nin nhằm giải quyết vấn đề dân tộc?",
+        options: [
+          "Sự bình đẳng hoàn toàn về mọi mặt, quyền dân tộc tự quyết và sự liên hiệp tự nguyện của các nước cộng hòa Xô viết anh em nhằm tăng cường sức mạnh tổng hợp xây dựng và bảo vệ Tổ quốc",
+          "Sáp nhập bắt buộc toàn bộ các nước cộng hòa vào nước Nga Xô viết và xóa bỏ ngôn ngữ, bản sắc văn hóa riêng của các dân tộc thiểu số trong liên bang",
+          "Duy trì tình trạng phân tán độc lập hoàn toàn về quân sự và ngoại giao giữa các nước cộng hòa để tránh sự can thiệp của chính quyền trung ương Mát-xcơ-va",
+          "Trao đặc quyền lãnh đạo kinh tế và chính trị tuyệt đối cho giai cấp tư sản dân tộc tại từng nước cộng hòa thành viên của Liên bang Xô viết"
+        ],
+        answer: 0,
+        explanation: "Tư tưởng bình đẳng, tự quyết và liên hiệp tự nguyện của Lê-nin đã tạo nên sức mạnh đoàn kết giúp Liên Xô công nghiệp hóa thần tốc và đánh bại chủ nghĩa phát xít."
+      },
+      {
+        id: 40,
+        grade: "Lớp 11",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Công cuộc cải cách – mở cửa ở Trung Quốc (từ năm 1978)",
+        question: "Điểm tương đồng cốt lõi về nguyên tắc chỉ đạo giữa công cuộc cải cách – mở cửa ở Trung Quốc (từ năm 1978) và công cuộc Đổi mới ở Việt Nam (từ năm 1986) là gì?",
+        options: [
+          "Lấy phát triển kinh tế làm trọng tâm, chuyển đổi sang kinh tế thị trường định hướng xã hội chủ nghĩa, mở cửa hội nhập quốc tế nhưng kiên định sự lãnh đạo của Đảng Cộng sản và mục tiêu XHCN",
+          "Tiến hành cải tổ thể chế chính trị theo hướng đa nguyên đa đảng trước khi thực hiện cổ phần hóa các doanh nghiệp nhà nước và mở cửa thu hút đầu tư nước ngoài",
+          "Duy trì mô hình kinh tế kế hoạch hóa tập trung bao cấp trong nước đồng thời chỉ mở cửa hợp tác kinh tế với các quốc gia thuộc hệ thống xã hội chủ nghĩa",
+          "Tư nhân hóa toàn bộ đất đai nông nghiệp và xóa bỏ vai trò điều tiết kinh tế vĩ mô của Nhà nước để thị trường tự điều chỉnh hoàn toàn"
+        ],
+        answer: 0,
+        explanation: "Cả Trung Quốc và Việt Nam đều rút kinh nghiệm từ sự thất bại của cải tổ ở Liên Xô: đổi mới kinh tế là trung tâm, giữ vững ổn định chính trị và vai trò lãnh đạo của Đảng."
+      },
+      {
+        id: 41,
+        grade: "Lớp 11",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Quá trình xâm lược và cai trị của thực dân phương Tây ở Đông Nam Á",
+        question: "Thủ đoạn chính trị thâm độc phổ biến nhất mà các nước thực dân phương Tây (Anh, Pháp, Hà Lan, Tây Ban Nha) áp dụng để cai trị các thuộc địa ở Đông Nam Á là gì?",
+        options: [
+          "Thực hiện chính sách 'chia để trị', khoét sâu mâu thuẫn sắc tộc, tôn giáo, vùng miền và duy trì bộ máy phong kiến bản xứ làm công cụ tay sai đàn áp phong trào yêu nước",
+          "Xóa bỏ hoàn toàn sự phân biệt chủng tộc, đào tạo đội ngũ trí thức bản địa quy mô lớn và trao quyền tự chủ lập pháp cho nghị viện các nước thuộc địa",
+          "Đầu tư phát triển đồng bộ ngành công nghiệp nặng hiện đại ở các nước Đông Nam Á nhằm biến khu vực này thành trung tâm chế tạo máy móc cho chính quốc",
+          "Tôn trọng nguyên vẹn chủ quyền lãnh thổ của các vương quốc cổ truyền và chỉ thiết lập các trạm buôn bán thương mại tự do ở vùng ven biển"
+        ],
+        answer: 0,
+        explanation: "Chính sách 'chia để trị' vừa làm suy yếu khối đoàn kết dân tộc của các nước thuộc địa, vừa để lại nhiều di chứng xung đột sắc tộc – tôn giáo kéo dài sau này."
+      },
+      {
+        id: 42,
+        grade: "Lớp 11",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Khởi nghĩa Tây Sơn (1771–1789)",
+        question: "Vì sao phong trào nông dân Tây Sơn cuối thế kỉ XVIII được đánh giá là phong trào nông dân duy nhất trong lịch sử phong kiến Việt Nam giải quyết đồng thời cả hai nhiệm vụ lịch sử trọng đại?",
+        options: [
+          "Vừa lật đổ các tập đoàn phong kiến cát cứ Nguyễn – Trịnh – Lê để đặt nền tảng thống nhất đất nước, vừa đánh tan hai cuộc xâm lược quy mô lớn của quân Xiêm và quân Thanh bảo vệ vững chắc độc lập dân tộc",
+          "Vừa xóa bỏ hoàn toàn chế độ sở hữu ruộng đất của địa chủ phong kiến để chia đều cho nông dân, vừa thiết lập thể chế quân chủ lập hiến theo mô hình phương Tây",
+          "Vừa đánh bại cuộc xâm lược của thực dân Pháp tại cửa biển Đà Nẵng, vừa thực hiện thành công công cuộc cải cách duy tân đưa Đại Việt thành cường quốc công nghiệp",
+          "Vừa hoàn thành thống nhất lãnh thổ từ ải Nam Quan đến mũi Cà Mau dưới một vương triều kéo dài ba thế kỉ, vừa sáp nhập toàn bộ lãnh thổ Chân Lạp và Ai Lao"
+        ],
+        answer: 0,
+        explanation: "Phong trào Tây Sơn vừa mang tính chất đấu tranh giai cấp – thống nhất quốc gia (xóa ranh giới Đàng Trong – Đàng Ngoài), vừa mang tính chất giải phóng dân tộc chống ngoại xâm."
+      },
+      {
+        id: 43,
+        grade: "Lớp 11",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Cải cách của vua Lê Thánh Tông (nửa sau thế kỉ XV)",
+        question: "Trọng tâm trong cải cách bộ máy hành chính nhà nước của vua Lê Thánh Tông (những năm 60–70 thế kỉ XV) nhằm mục đích chính trị cao nhất nào?",
+        options: [
+          "Xóa bỏ các chức quan trung gian có quyền lực quá lớn (Tể tướng, Đại hành khiển), tập trung mọi quyền lực tối cao vào tay nhà vua thông qua Lục bộ và hệ thống giám sát chéo Ngự sử đài",
+          "Tăng cường quyền tự trị tối đa cho các vương hầu quý tộc tôn thất ở các trấn biên viễn để tự tổ chức quân đội riêng và thu thuế độc lập với triều đình",
+          "Chuyển giao quyền lập pháp và xét xử tối cao cho hội đồng các sĩ phu đỗ đạt tại Văn Miếu – Quốc Tử Giám nhằm hạn chế quyền lực của hoàng đế",
+          "Bãi bỏ chế độ tuyển chọn quan lại bằng khoa cử Nho học để khôi phục chế độ tiến cử con em quý tộc tôn thất như thời kì đầu nhà Trần"
+        ],
+        answer: 0,
+        explanation: "Cải cách Lê Thánh Tông là đỉnh cao của mô hình quân chủ chuyên chế trung ương tập quyền quan liêu theo chuẩn mực Nho giáo."
+      },
+      {
+        id: 44,
+        grade: "Lớp 11",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX)",
+        question: "Cơ quan nào được vua Minh Mạng thành lập năm 1829 và nâng cấp thành Cơ mật viện năm 1834 đóng vai trò tư vấn tối cao cho nhà vua về các vấn đề quân sự, ngoại giao và an ninh quốc gia?",
+        options: [
+          "Viện Cơ mật (tiền thân là Văn thư phòng), nơi tập trung các đại thần tin cẩn trực tiếp soạn thảo chiếu chỉ và tham mưu những quyết sách cơ mật nhất của triều đình",
+          "Quốc sử quán triều Nguyễn, cơ quan chuyên trách việc tổ chức các kì thi Hội, thi Đình và quản lí hệ thống trường học trên toàn quốc",
+          "Đô sát viện, cơ quan chỉ có chức năng duy nhất là quản lí việc đắp đê trị thủy và khai hoang lập ấp ở vùng đồng bằng sông Cửu Long",
+          "Hàn lâm viện, cơ quan nắm giữ toàn bộ quyền chỉ huy trực tiếp đối với lực lượng thủy quân và pháo binh đóng tại kinh thành Huế"
+        ],
+        answer: 0,
+        explanation: "Văn thư phòng (1829) và Cơ mật viện (1834) cùng Lục bộ và Đô sát viện tạo nên bộ máy hành chính tinh gọn, hiệu lực cao dưới thời Minh Mạng."
+      },
+      {
+        id: 45,
+        grade: "Lớp 11",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Chủ quyền Biển Đông & Tuyên bố DOC (2002)",
+        question: "Tuyên bố về ứng xử của các bên ở Biển Đông (DOC) được ASEAN và Trung Quốc kí kết năm 2002 tại Phnôm Pênh có ý nghĩa pháp lí và thực tiễn như thế nào?",
+        options: [
+          "Là văn kiện chính trị đầu tiên giữa ASEAN và Trung Quốc cam kết tuân thủ Hiến chương Liên Hợp Quốc và UNCLOS 1982, tự kiềm chế, không sử dụng vũ lực hoặc đe dọa sử dụng vũ lực, hướng tới xây dựng Bộ quy tắc ứng xử (COC)",
+          "Là điều ước quốc tế mang tính ràng buộc pháp lí cao nhất đã phân định xong toàn bộ ranh giới vùng đặc quyền kinh tế và thềm lục địa giữa tất cả các quốc gia ven Biển Đông",
+          "Là thỏa thuận công nhận chủ quyền lịch sử độc quyền của một quốc gia duy nhất đối với toàn bộ vùng biển và các quần đảo nằm trong phạm vi Biển Đông",
+          "Là hiệp ước thành lập lực lượng tuần duyên chung của ASEAN và Trung Quốc nhằm cấm mọi tàu thuyền thương mại của các nước ngoài khu vực đi qua Biển Đông"
+        ],
+        answer: 0,
+        explanation: "DOC (2002) là văn kiện chính trị quan trọng làm cơ sở duy trì hòa bình, ổn định và thúc đẩy đàm phán Bộ quy tắc ứng xử COC mang tính ràng buộc pháp lí."
+      },
+
+      // -------------------- LỊCH SỬ LỚP 12 (CHIẾN TRANH LẠNH, KHÁNG CHIẾN & ĐỔI MỚI) --------------------
+      {
+        id: 46,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Trật tự thế giới hai cực I-an-ta (1945–1991)",
+        question: "Sự kiện nào đánh dấu 'Trật tự thế giới hai cực I-an-ta' bước vào giai đoạn xói mòn và suy yếu nghiêm trọng nhất từ đầu những năm 70 của thế kỉ XX?",
+        options: [
+          "Sự vươn lên mạnh mẽ trở thành hai trung tâm kinh tế – tài chính lớn của Tây Âu và Nhật Bản làm suy giảm ưu thế tuyệt đối của Mỹ, cùng những thỏa thuận hòa hoãn Xô – Mỹ (ABM, SALT-1) và định ước Hen-xin-ki",
+          "Việc Mỹ và Liên Xô kí kết Hiệp ước giải thể đồng thời cả hai khối quân sự NATO và Tổ chức Hiệp ước Vác-sa-va ngay tại Hội nghị Pốt-xđam năm 1945",
+          "Sự sụp đổ hoàn toàn của hệ thống thuộc địa kiểu cũ tại châu Á và châu Phi ngay trong năm 1945 khiến hai siêu cường mất hết phạm vi ảnh hưởng trên toàn cầu",
+          "Việc Trung Quốc và Ấn Độ sáp nhập thành một siêu cường thống nhất chi phối toàn bộ Hội đồng Bảo an Liên Hợp Quốc từ năm 1950"
+        ],
+        answer: 0,
+        explanation: "Từ đầu thập niên 1970, xu thế hòa hoãn Đông – Tây xuất hiện cùng sự trỗi dậy của Tây Âu, Nhật Bản đã làm rạn nứt cấu trúc hai cực tuyệt đối."
+      },
+      {
+        id: 47,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Lịch sử phát triển của ASEAN (1967 đến nay)",
+        question: "Sự kiện nào tạo bước ngoặt quyết định biến ASEAN từ một tổ chức hợp tác khu vực bị chia rẽ bởi cục diện Chiến tranh lạnh thành một tổ chức toàn khu vực bao gồm cả 10 nước Đông Nam Á?",
+        options: [
+          "Việc giải quyết xong vấn đề Cam-pu-chia bằng Hiệp định Pa-ri (10-1991), cải thiện quan hệ giữa nhóm nước Đông Dương với ASEAN và Việt Nam chính thức gia nhập ASEAN (7-1995) mở đường cho Lào, Mi-an-ma, Cam-pu-chia gia nhập",
+          "Việc kí kết Tuyên bố Băng Cốc (8-1967) với sự tham gia sáng lập đầy đủ của tất cả 10 quốc gia độc lập ở khu vực Đông Nam Á",
+          "Việc thành lập Khu vực Mậu dịch Tự do ASEAN (AFTA) năm 1992 nhằm xóa bỏ hoàn toàn biên giới chính trị và sử dụng một đồng tiền chung duy nhất",
+          "Việc các nước ASEAN kí kết hiệp ước liên minh quân sự phòng thủ chung với Mỹ và Liên Xô tại Hội nghị cấp cao Ba-li lần thứ nhất năm 1976"
+        ],
+        answer: 0,
+        explanation: "Việt Nam gia nhập ASEAN (28-7-1995) là mốc son lịch sử khép lại thời kì đối đầu, mở ra quá trình hoàn thiện 'ASEAN-10' năm 1999."
+      },
+      {
+        id: 48,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Xây dựng và bảo vệ chính quyền cách mạng (1945–1946)",
+        question: "Vì sao ngay sau Cách mạng tháng Tám năm 1945, Đảng và Chủ tịch Hồ Chí Minh lại chủ trương 'nhân nhượng cho quân đội Trung Hoa Dân quốc một số quyền lợi về kinh tế và chính trị' (cung cấp lương thực, tiêu tiền Quan kim, Quốc tệ, nhường 70 ghế Quốc hội không qua bầu cử)?",
+        options: [
+          "Vì quân Tưởng mượn danh nghĩa Đồng minh vào giải giáp quân Nhật ở miền Bắc với âm mưu 'diệt Cộng, cầm Hồ', nên ta phải tạm hòa hoãn để tránh cùng lúc đối phó cả Tưởng lẫn thực dân Pháp đang nổ súng xâm lược ở Nam Bộ",
+          "Vì chính phủ Việt Nam Dân chủ Cộng hòa công nhận quyền bảo hộ hợp pháp của chính quyền Tưởng Giới Thạch đối với các tỉnh biên giới phía Bắc nước ta",
+          "Vì các đảng phái tay sai Việt Quốc, Việt Cách nhận được sự ủng hộ tuyệt đối của đông đảo quần chúng nhân dân lao động ở thủ đô Hà Nội",
+          "Vì lực lượng vũ trang cách mạng Việt Nam đã bị quân đội Trung Hoa Dân quốc giải giáp hoàn toàn ngay từ đầu tháng 9-1945"
+        ],
+        answer: 0,
+        explanation: "Sách lược 'Hoa – Việt thân thiện' vô hiệu hóa tay sai Việt Quốc, Việt Cách và tập trung toàn lực chi viện cho Nam Bộ kháng chiến chống Pháp."
+      },
+      {
+        id: 49,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Hiệp định Sơ bộ (6-3-1946) & Tạm ước (14-9-1946)",
+        question: "Giá trị chiến lược lớn nhất của việc kí kết Hiệp định Sơ bộ (6-3-1946) giữa Chính phủ Việt Nam Dân chủ Cộng hòa với đại diện Chính phủ Pháp là gì?",
+        options: [
+          "Biến thỏa thuận tay đôi Pháp – Tưởng (Hiệp ước Hoa – Pháp 28-2-1946) thành thỏa thuận tay ba, đuổi nhanh 20 vạn quân Tưởng về nước, buộc Pháp công nhận Việt Nam là một quốc gia tự do và tranh thủ thời gian hòa bình quý báu chuẩn bị kháng chiến",
+          "Buộc thực dân Pháp công nhận nền độc lập hoàn toàn và thống nhất lãnh thổ của Việt Nam, đồng thời rút toàn bộ quân đội viễn chinh khỏi Đông Dương trong vòng 5 năm",
+          "Chấm dứt hoàn toàn mọi hành động khiêu khích quân sự của thực dân Pháp ở Nam Bộ và Bắc Bộ, mở ra thời kì hợp tác kinh tế hòa bình lâu dài giữa hai nước",
+          "Tranh thủ sự viện trợ quân sự trực tiếp của chính phủ Pháp để tiêu diệt toàn bộ tàn quân phát xít Nhật và quân đội Anh ở phía Nam vĩ tuyến 16"
+        ],
+        answer: 0,
+        explanation: "Bẫy B rất dễ nhầm: Pháp chỉ công nhận Việt Nam là một 'quốc gia tự do' trong khối Liên hiệp Pháp (chưa công nhận 'độc lập hoàn toàn'), nhưng đó là bước lùi chiến thuật bậc thầy để gạt phăng 20 vạn quân Tưởng."
+      },
+      {
+        id: 50,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Hậu phương kháng chiến (1951–1953) & Cải cách ruộng đất",
+        question: "Việc Đảng Lao động Việt Nam quyết định phát động quần chúng triệt để giảm tô và tiến hành Cải cách ruộng đất ngay trong kháng chiến (từ năm 1953) xuất phát từ yêu cầu bức thiết nào?",
+        options: [
+          "Bồi dưỡng sức dân, đặc biệt là lực lượng nông dân chiếm đại đa số trong quân đội và dân công hỏa tuyến, tạo động lực tinh thần và vật chất to lớn phục vụ trực tiếp cho cuộc tiến công chiến lược Đông – Xuân 1953–1954",
+          "Xóa bỏ hoàn toàn mọi thành phần kinh tế tư nhân ở vùng tự do để chuyển sang cơ chế hợp tác xã nông nghiệp bậc cao trên toàn quốc ngay trong năm 1953",
+          "Thực hiện điều khoản bắt buộc của Hội nghị Giơ-ne-vơ nhằm thống nhất chế độ sở hữu ruộng đất giữa hai miền Nam – Bắc trước khi tổng tuyển cử",
+          "Trừng trị toàn bộ tầng lớp phú nông và địa chủ kháng chiến đã đóng góp lương thực, tài chính cho chính quyền cách mạng từ sau Cách mạng tháng Tám"
+        ],
+        answer: 0,
+        explanation: "Khẩu hiệu 'Người cày có ruộng' đã cổ vũ mạnh mẽ hàng vạn chiến sĩ ngoài mặt trận (tiêu biểu trong chiến dịch Điện Biên Phủ), dù quá trình thực hiện có mắc một số sai lầm đã được Đảng sửa chữa."
+      },
+      {
+        id: 51,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Chiến dịch Điện Biên Phủ (1954)",
+        question: "Quyết định thay đổi phương châm tác chiến từ 'đánh nhanh, thắng nhanh' sang 'đánh chắc, tiến chắc' của Đại tướng Võ Nguyên Giáp tại chiến dịch Điện Biên Phủ (tháng 1-1954) mang ý nghĩa quyết định như thế nào?",
+        options: [
+          "Bảo đảm nguyên tắc cao nhất của chiến tranh cách mạng là 'chắc thắng mới đánh', khắc phục hạn chế về hỏa lực và công kiên của bộ đội ta trước tập đoàn cứ điểm phòng ngự kiên cố nhất của Pháp ở Đông Dương",
+          "Kéo dài thời gian chiến dịch sang mùa mưa năm 1954 nhằm buộc quân đội Pháp phải tự động rút khỏi lòng chảo Mường Thanh mà không cần mở các đợt tiến công tiêu diệt",
+          "Chuyển hướng tiến công chủ lực từ Điện Biên Phủ về đồng bằng Bắc Bộ để phối hợp với lực lượng du kích giải phóng thủ đô Hà Nội trước tháng 5-1954",
+          "Nhằm mục đích chờ đợi sự chi viện trực tiếp của lực lượng không quân và pháo binh hạng nặng từ các nước đồng minh trước khi nổ súng mở màn"
+        ],
+        answer: 0,
+        explanation: "Đại tướng Võ Nguyên Giáp coi đây là 'quyết định khó khăn nhất trong cuộc đời chỉ huy', chuyển từ đánh ồ ạt 2 đêm 3 ngày sang vây lấn, bóc vỏ từng cụm cứ điểm trong 56 ngày đêm."
+      },
+      {
+        id: 52,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Cách mạng miền Nam (1954–1960)",
+        question: "Sự chuyển biến về phương pháp đấu tranh của cách mạng miền Nam từ giai đoạn 1954–1958 sang giai đoạn 1959–1960 được đánh dấu bằng bước ngoặt nào?",
+        options: [
+          "Từ đấu tranh chính trị hòa bình giữ gìn lực lượng chuyển sang kết hợp đấu tranh chính trị với đấu tranh vũ trang, nổi dậy đồng loạt phá vỡ từng mảng lớn bộ máy kìm kẹp của chính quyền Ngô Đình Diệm ở nông thôn",
+          "Từ chiến tranh du kích cục bộ chuyển sang mở các chiến dịch tiến công bằng binh chủng hợp thành đánh thẳng vào các đô thị lớn và căn cứ quân sự của Mỹ",
+          "Từ đấu tranh vũ trang tự vệ chuyển sang hình thức đấu tranh nghị trường và tổng bãi công chính trị tại Sài Gòn nhằm đòi thực hiện Hiệp định Pa-ri",
+          "Từ khởi nghĩa từng phần ở đồng bằng sông Cửu Long chuyển sang rút toàn bộ lực lượng vũ trang về xây dựng căn cứ phòng ngự cố định ở vùng rừng núi Tây Nguyên"
+        ],
+        answer: 0,
+        explanation: "Phong trào Đồng khởi (1959–1960) đã chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công."
+      },
+      {
+        id: 53,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Đánh bại 'Chiến tranh đặc biệt' của Mỹ (1961–1965)",
+        question: "Chiến thắng Ấp Bắc (tháng 1-1963) của quân dân miền Nam có ý nghĩa mở màn đặc biệt quan trọng đối với cuộc đấu tranh chống chiến lược 'Chiến tranh đặc biệt' của Mỹ vì lí do nào?",
+        options: [
+          "Chứng minh quân dân miền Nam hoàn toàn có khả năng đánh bại các chiến thuật hiện đại nhất của Mỹ – Sài Gòn là 'trực thăng vận' và 'thiết xa vận', mở ra phong trào 'Thi đua Ấp Bắc, giết giặc lập công'",
+          "Đánh sập hoàn toàn xương sống của chiến lược 'Chiến tranh đặc biệt' là hệ thống 'ấp chiến lược' trên toàn bộ lãnh thổ miền Nam Việt Nam",
+          "Làm sụp đổ trực tiếp chế độ độc tài gia đình trị Ngô Đình Diệm và buộc tổng thống Mỹ phải tuyên bố chấm dứt viện trợ cho chính quyền Sài Gòn",
+          "Buộc chính phủ Mỹ phải rút toàn bộ đội ngũ cố vấn quân sự về nước và chấp nhận đàm phán với Mặt trận Dân tộc Giải phóng miền Nam Việt Nam"
+        ],
+        answer: 0,
+        explanation: "Bẫy B & C thuộc về giai đoạn cuối 1963–1965 (đảo chính Diệm 11-1963, Bình Giã, Ba Gia, Đồng Xoài). Ấp Bắc là mốc mở đầu khả năng đánh thắng 'trực thăng vận, thiết xa vận'."
+      },
+      {
+        id: 54,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Đánh bại 'Chiến tranh cục bộ' của Mỹ (1965–1968)",
+        question: "Điểm giống nhau về nghệ thuật quân sự giữa chiến thắng Vạn Tường (8-1965) với chiến thắng Ấp Bắc (1-1963) trong tiến trình kháng chiến chống Mỹ, cứu nước là gì?",
+        options: [
+          "Đều là những trận thắng mở đầu có ý nghĩa chứng minh quân dân miền Nam hoàn toàn có khả năng đánh thắng những chiến thuật và lực lượng tinh nhuệ mới của Mỹ trên chiến trường",
+          "Đều là những trận quyết chiến chiến lược kết thúc thắng lợi hoàn toàn một chiến lược chiến tranh xâm lược của đế quốc Mỹ tại miền Nam Việt Nam",
+          "Đều diễn ra ở vùng rừng núi Tây Nguyên với sự tham gia tác chiến hiệp đồng quy mô lớn của các binh đoàn chủ lực và xe tăng hạng nặng",
+          "Đều buộc chính phủ Mỹ phải chấm dứt hoàn toàn cuộc chiến tranh phá hoại bằng không quân và hải quân đối với miền Bắc xã hội chủ nghĩa"
+        ],
+        answer: 0,
+        explanation: "Ấp Bắc (1-1963) mở đầu khả năng thắng 'Chiến tranh đặc biệt'; Vạn Tường (8-1965) được coi là 'Ấp Bắc' đối với quân viễn chinh Mỹ, mở đầu cao trào 'Tìm Mỹ mà đánh, lùng ngụy mà diệt'."
+      },
+      {
+        id: 55,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Cuộc Tiến công chiến lược năm 1972",
+        question: "Thắng lợi của cuộc Tiến công chiến lược năm 1972 (với ba hướng chiến lược Quảng Trị, Tây Nguyên, Đông Nam Bộ) đã giáng đòn quyết định vào chiến lược chiến tranh nào của Mỹ?",
+        options: [
+          "Giáng đòn nặng nề vào chiến lược 'Việt Nam hóa chiến tranh', buộc Mỹ phải tuyên bố 'Mỹ hóa' trở lại cuộc chiến tranh (thừa nhận sự thất bại của công thức quân Sài Gòn + hỏa lực Mỹ)",
+          "Làm phá sản hoàn toàn chiến lược 'Chiến tranh đơn phương' của chính quyền Ngô Đình Diệm và buộc Mỹ phải kí Hiệp định Giơ-ne-vơ",
+          "Đánh bại hoàn toàn chiến lược 'Chiến tranh cục bộ' với hơn 50 vạn quân viễn chinh Mỹ trực tiếp tham chiến trên chiến trường miền Nam",
+          "Buộc chính quyền Dương Văn Minh tại Sài Gòn phải tuyên bố đầu hàng không điều kiện ngay tại dinh Độc Lập vào mùa hè năm 1972"
+        ],
+        answer: 0,
+        explanation: "Cuộc Tiến công chiến lược 1972 chọc thủng 3 phòng tuyến mạnh nhất của địch, buộc Mỹ phải ném bom trở lại miền Bắc ('Mỹ hóa' lại chiến tranh) và dẫn tới trận Điện Biên Phủ trên không."
+      },
+      {
+        id: 56,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Nghệ thuật kết thúc chiến tranh trong Xuân 1975",
+        question: "Điểm sáng tạo đỉnh cao trong nghệ thuật chỉ đạo của Bộ Chính trị từ sau chiến thắng Phước Long (1-1975) đến Chiến dịch Hồ Chí Minh (4-1975) là gì?",
+        options: [
+          "Nắm bắt chính xác thời cơ chiến lược, liên tục điều chỉnh kế hoạch từ giải phóng miền Nam trong hai năm (1975–1976) sang quyết tâm giải phóng hoàn toàn miền Nam ngay trong năm 1975 và trước mùa mưa tháng 5",
+          "Kiên trì thực hiện đúng kế hoạch phòng ngự chiến lược ban đầu, chờ đợi tới mùa khô năm 1976 mới mở các chiến dịch tiến công giải phóng Tây Nguyên và Huế – Đà Nẵng",
+          "Chủ động mở cuộc tiến công trực diện vào Sài Gòn ngay từ tháng 1-1975 trước khi tiêu diệt các tập đoàn phòng ngự của địch ở Tây Nguyên và miền Trung",
+          "Kí kết thỏa thuận ngừng bắn tạm thời với chính quyền Nguyễn Văn Thiệu sau chiến dịch Huế – Đà Nẵng để tổ chức tổng tuyển cử ba thành phần"
+        ],
+        answer: 0,
+        explanation: "Sự nhạy bén điều chỉnh quyết tâm chiến lược ('thần tốc, táo bạo, bất ngờ, chắc thắng') đã rút ngắn thời gian giải phóng miền Nam từ 2 năm xuống còn 55 ngày đêm."
+      },
+      {
+        id: 57,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Công cuộc Đổi mới ở Việt Nam (từ năm 1986)",
+        question: "Trong quá trình thực hiện đường lối Đổi mới từ Đại hội VI (1986) đến nay, nhận thức lí luận về nền kinh tế Việt Nam đã có bước phát triển đột phá nào?",
+        options: [
+          "Từ nền kinh tế kế hoạch hóa tập trung quan liêu bao cấp chuyển sang phát triển nền kinh tế hàng hóa nhiều thành phần và định hình rõ mô hình 'kinh tế thị trường định hướng xã hội chủ nghĩa'",
+          "Từ nền kinh tế nhiều thành phần chuyển sang quốc hữu hóa toàn bộ tư liệu sản xuất và xóa bỏ hoàn toàn kinh tế tư nhân cũng như đầu tư nước ngoài",
+          "Từ kinh tế thị trường có sự quản lí của Nhà nước chuyển sang kinh tế thị trường tự do thuần túy không có sự điều tiết vĩ mô và an sinh xã hội",
+          "Từ ưu tiên phát triển công nghiệp nhẹ và nông nghiệp chuyển sang tập trung toàn bộ nguồn lực vào công nghiệp nặng khép kín trong nước"
+        ],
+        answer: 0,
+        explanation: "Kinh tế thị trường định hướng XHCN là đột phá lí luận sáng tạo của Đảng Cộng sản Việt Nam, kết hợp quy luật thị trường với mục tiêu tiến bộ, công bằng xã hội."
+      },
+      {
+        id: 58,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Tư tưởng & Sự nghiệp Hồ Chí Minh",
+        question: "Vì sao UNESCO ra Nghị quyết (năm 1987) vinh danh Chủ tịch Hồ Chí Minh là 'Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam'?",
+        options: [
+          "Vì Người đã cống hiến trọn đời cho sự nghiệp giải phóng dân tộc Việt Nam, góp phần vào cuộc đấu tranh chung của các dân tộc vì hòa bình, độc lập, dân chủ và kết tinh giá trị văn hóa nhân văn của dân tộc và nhân loại",
+          "Vì Người là nguyên thủ quốc gia đầu tiên sáng lập tổ chức Liên Hợp Quốc và trực tiếp soạn thảo bản Tuyên ngôn Quốc tế Nhân quyền năm 1948",
+          "Vì Người đã lãnh đạo thành công cuộc cách mạng công nghiệp lần thứ ba đưa Việt Nam trở thành cường quốc xuất khẩu công nghệ cao hàng đầu thế giới",
+          "Vì Người đã kí kết Hiệp ước thành lập Cộng đồng ASEAN và giữ chức Tổng Thư kí đầu tiên của hiệp hội tại Băng Cốc năm 1967"
+        ],
+        answer: 0,
+        explanation: "Nghị quyết 24C/18.65 của UNESCO ghi nhận tầm vóc vĩ đại của Hồ Chí Minh cả về sự nghiệp giải phóng dân tộc lẫn giá trị tư tưởng – văn hóa."
+      },
+      {
+        id: 59,
+        grade: "Lớp 11",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Tổng hợp Chiến tranh bảo vệ Tổ quốc (thế kỉ X – XVIII)",
+        question: "Điểm tương đồng xuyên suốt tạo nên sức mạnh chiến thắng của dân tộc Đại Việt trong các cuộc kháng chiến chống Tống (thế kỉ XI), chống Mông – Nguyên (thế kỉ XIII) và chống Thanh (thế kỉ XVIII) là gì?",
+        options: [
+          "Đường lối chiến tranh nhân dân dựa vào sức mạnh đại đoàn kết toàn dân tộc kết hợp nghệ thuật quân sự linh hoạt ('lấy ít địch nhiều, lấy yếu thắng mạnh') và chọn đúng thời cơ phản công quyết định",
+          "Ưu thế vượt trội về quân số thường trực, vũ khí hỏa lực hạng nặng và hệ thống thành trì bằng đá kiên cố chạy suốt dọc biên giới phía Bắc",
+          "Sự chi viện trực tiếp về lực lượng hải quân và lương thảo từ các vương quốc láng giềng ở khu vực Đông Nam Á lục địa và hải đảo",
+          "Chủ trương đánh tiêu diệt toàn bộ quân xâm lược ngay tại cửa ải biên giới mà không bao giờ để địch tiến sâu vào vùng đồng bằng châu thổ"
+        ],
+        answer: 0,
+        explanation: "Trong cả ba cuộc kháng chiến, kẻ thù đều đông và mạnh hơn nhiều lần lúc đầu, nhưng Đại Việt đều chiến thắng bằng chiến tranh nhân dân và nghệ thuật quân sự tài tình."
+      },
+      {
+        id: 60,
+        grade: "Lớp 12",
+        difficulty: "Siêu bẫy HSG",
+        topic: "Tổng hợp lịch sử Việt Nam (1930–1975)",
+        question: "Điểm giống nhau cơ bản về mối quan hệ giữa mặt trận quân sự và mặt trận ngoại giao trong cuộc kháng chiến chống thực dân Pháp (1945–1954) với cuộc kháng chiến chống Mỹ, cứu nước (1954–1975) là gì?",
+        options: [
+          "Thắng lợi quyết định trên chiến trường giữ vai trò nền tảng chi phối bàn đàm phán, đồng thời đấu tranh ngoại giao chủ động phối hợp, khuếch trương thắng lợi quân sự và mở ra thế trận kết thúc chiến tranh",
+          "Mặt trận ngoại giao luôn giữ vai trò quyết định độc lập mọi thắng lợi của cách mạng ngay cả khi lực lượng vũ trang trên chiến trường đang ở thế phòng ngự bị động",
+          "Cả hai cuộc kháng chiến đều chỉ mở mặt trận đàm phán ngoại giao sau khi đã giải phóng hoàn toàn thủ đô và toàn bộ lãnh thổ đất nước",
+          "Cả Hiệp định Giơ-ne-vơ (1954) lẫn Hiệp định Pa-ri (1973) đều buộc quân đội nước ngoài rút hết khỏi Việt Nam trong khi vẫn giữ nguyên lực lượng vũ trang cách mạng ở cả hai miền"
+        ],
+        answer: 0,
+        explanation: "Bẫy D sai ở chi tiết Hiệp định Giơ-ne-vơ 1954 (phải tập kết chuyển quân hai vùng ở vĩ tuyến 17, chỉ Hiệp định Pa-ri 1973 mới có cục diện 'Mỹ rút, ta ở lại')."
+      }
+    ];
+
+    // =========================================================================
+    // 2. KHỞI TẠO FIREBASE FIRESTORE (CÓ FALLBACK LOCALSTORAGE AN TOÀN)
+    // =========================================================================
+    const appId = typeof __app_id !== "undefined" ? __app_id : "dau-truong-su-hoc-6-12";
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let firestoreReady = false;
+
+    const LOCAL_RESULTS_KEY = "dtsu_hoc_results_v1";
+    const LOCAL_ADMIN_CFG_KEY = "dtsu_hoc_admin_cfg_v1";
+    const ADMIN_KEY_CODES = [104, 105, 101, 110, 100, 122, 49, 50, 51];
+
+    // Cấu hình lưu trữ đám mây JSONBin.io cho kết quả thí sinh
+    const JSONBIN_BIN_ID = "6b1800b475de94618d4bbf7f";
+    const JSONBIN_MASTER_KEY = "$2a$10$1Ndtr5RbFsKvzTqscbSwbeNWaDRumlgma/HhmsIw7PicMyECgTEXG";
+    const JSONBIN_ENDPOINT = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+
+    let roomConfig = {
+      defaultCount: "30",
+      gradeFilter: "ALL",
+      difficultyMode: "MIXED_HARD"
+    };
+
+    let allSubmissions = [];
+    let isAdminAuthenticated = false;
+
+    // Trạng thái bài thi hiện tại của thí sinh
+    let examState = {
+      studentName: "",
+      studentClass: "",
+      questions: [],
+      currentIndex: 0,
+      answers: [],
+      timerInterval: null,
+      timeLeftMs: 15000,
+      questionStartTime: 0,
+      examStartTime: 0,
+      isLocked: false,
+      tabSwitchCount: 0
+    };
+
+    const QUESTION_TIME_LIMIT_MS = 15000;
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 20;
+
+    // =========================================================================
+    // 3. ÂM THANH & HIỆU ỨNG NỀN SỬ THI
+    // =========================================================================
+    function playTone(freq = 520, duration = 0.08, type = "sine") {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function initGoldDustParticles() {
+      const layer = document.getElementById("dust-layer");
+      if (!layer) return;
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement("div");
+        dot.className = "gold-dust";
+        const size = Math.floor(Math.random() * 5) + 3;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}vw`;
+        dot.style.top = `${Math.random() * 100}vh`;
+        dot.style.animationDuration = `${8 + Math.random() * 10}s`;
+        dot.style.animationDelay = `${Math.random() * 6}s`;
+        layer.appendChild(dot);
+      }
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const el = document.createElement("div");
+      const palette = {
+        success: "bg-emerald-900 text-emerald-100 border-emerald-400",
+        warning: "bg-amber-900 text-amber-100 border-amber-400",
+        danger: "bg-vermilion-900 text-amber-100 border-red-400",
+        info: "bg-parchment-900 text-amber-100 border-amber-400"
+      };
+      el.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-xs sm:text-sm font-bold shadow-xl transition-all duration-300 ${palette[type] || palette.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function customConfirm(title, msg) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById("modal-custom-confirm");
+        const yesBtn = document.getElementById("custom-confirm-yes");
+        const noBtn = document.getElementById("custom-confirm-no");
+        document.getElementById("custom-confirm-title").textContent = title;
+        document.getElementById("custom-confirm-msg").textContent = msg;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        const cleanup = (val) => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          yesBtn.removeEventListener("click", onYes);
+          noBtn.removeEventListener("click", onNo);
+          resolve(val);
+        };
+        const onYes = () => cleanup(true);
+        const onNo = () => cleanup(false);
+
+        yesBtn.addEventListener("click", onYes);
+        noBtn.addEventListener("click", onNo);
+      });
+    }
+
+    async function verifyAdminKey(rawInput) {
+      const normalized = (rawInput || "").trim();
+      if (normalized.length !== ADMIN_KEY_CODES.length) return false;
+      for (let i = 0; i < ADMIN_KEY_CODES.length; i++) {
+        if (normalized.charCodeAt(i) !== ADMIN_KEY_CODES[i]) return false;
+      }
+      return true;
+    }
+
+    // =========================================================================
+    // 4. ĐỒNG BỘ DỮ LIỆU FIREBASE FIRESTORE & LOCALSTORAGE
+    // =========================================================================
+    function updateSyncStatus(online, text) {
+      const dot = document.getElementById("sync-dot");
+      const label = document.getElementById("sync-text");
+      if (!dot || !label) return;
+      dot.className = online
+        ? "w-2 h-2 rounded-full bg-emerald-400"
+        : "w-2 h-2 rounded-full bg-amber-400";
+      label.textContent = text;
+    }
+
+    // Chuẩn hóa bản ghi thí sinh để tương thích cả cấu trúc mới lẫn cấu trúc cũ trên JSONBin
+    function normalizeSubmissionRecord(raw, idx = 0) {
+      if (!raw || typeof raw !== "object") return null;
+      const totalQuestions = Number(raw.totalQuestions ?? raw.total ?? 30) || 30;
+      const correctCount = Number(raw.correctCount ?? raw.correct ?? 0) || 0;
+      const timeoutCount = Number(raw.timeoutCount ?? raw.timeouts ?? 0) || 0;
+      const wrongCount =
+        raw.wrongCount !== undefined
+          ? Number(raw.wrongCount) || 0
+          : Math.max(0, totalQuestions - correctCount - timeoutCount);
+      const computedScore =
+        raw.score10 !== undefined
+          ? Number(raw.score10)
+          : raw.score !== undefined
+          ? Number(raw.score)
+          : Number(((correctCount / Math.max(1, totalQuestions)) * 10).toFixed(2));
+
+      return {
+        id: String(raw.id || `sub_${idx}_${Date.now()}`),
+        studentName: String(raw.studentName || raw.name || "Thí sinh ẩn danh"),
+        studentClass: String(raw.studentClass || raw.className || "Tự do"),
+        totalQuestions,
+        correctCount,
+        wrongCount,
+        timeoutCount,
+        score10: Number.isFinite(computedScore) ? Number(computedScore.toFixed(2)) : 0,
+        totalDurationSec: Number(raw.totalDurationSec ?? raw.durationSec ?? 0) || 0,
+        tabSwitchCount: Number(raw.tabSwitchCount ?? raw.tabSwitches ?? 0) || 0,
+        submittedAt: String(raw.submittedAt || raw.timestamp || new Date().toISOString()),
+        details: Array.isArray(raw.details) ? raw.details : []
+      };
+    }
+
+    // Tách mảng kết quả từ các định dạng JSONBin khác nhau ([], { record: [] }, { results: [] })
+    function extractSubmissionsFromPayload(payload) {
+      let candidate = payload && payload.record !== undefined ? payload.record : payload;
+      if (candidate && !Array.isArray(candidate) && Array.isArray(candidate.results)) {
+        candidate = candidate.results;
+      }
+      if (!Array.isArray(candidate)) return [];
+      return candidate
+        .map((item, index) => normalizeSubmissionRecord(item, index))
+        .filter((item) => item !== null);
+    }
+
+    // Gộp danh sách bài nộp từ Cloud và LocalStorage theo id (ưu tiên bản cập nhật mới nhất)
+    function mergeSubmissions(primaryList, secondaryList) {
+      const map = new Map();
+      [...(secondaryList || []), ...(primaryList || [])].forEach((item) => {
+        if (!item || !item.id) return;
+        map.set(String(item.id), item);
+      });
+      return Array.from(map.values()).sort(
+        (a, b) => new Date(b.submittedAt || 0).getTime() - new Date(a.submittedAt || 0).getTime()
+      );
+    }
+
+    // Đọc danh sách bài nộp trực tiếp từ JSONBin.io
+    async function fetchSubmissionsFromCloud(silent = true) {
+      try {
+        const res = await fetch(`${JSONBIN_ENDPOINT}/latest`, {
+          method: "GET",
+          headers: {
+            "X-Master-Key": JSONBIN_MASTER_KEY
+          }
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const json = await res.json();
+        const cloudList = extractSubmissionsFromPayload(json);
+        const localCached = JSON.parse(localStorage.getItem(LOCAL_RESULTS_KEY) || "[]").map((x, i) =>
+          normalizeSubmissionRecord(x, i)
+        ).filter(Boolean);
+
+        allSubmissions = mergeSubmissions(cloudList, localCached);
+        localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(allSubmissions));
+        firestoreReady = true;
+        updateSyncStatus(true, "JSONBin • Trực tuyến");
+        if (!silent) {
+          showToast(`Đã đồng bộ ${allSubmissions.length} bài thi từ JSONBin!`, "success");
+        }
+        return allSubmissions;
+      } catch (err) {
+        updateSyncStatus(false, "JSONBin • Lưu dự phòng");
+        if (!silent) {
+          showToast("Không tải được dữ liệu mới từ JSONBin, đang dùng bản lưu máy.", "warning");
+        }
+        return allSubmissions;
+      }
+    }
+
+    // Ghi đè mảng kết quả mới lên JSONBin.io qua PUT
+    async function writeSubmissionsToCloud(submissionsArray) {
+      const cleanPayload = submissionsArray.map((item) => ({
+        id: item.id,
+        studentName: item.studentName,
+        name: item.studentName,
+        studentClass: item.studentClass,
+        totalQuestions: item.totalQuestions,
+        total: item.totalQuestions,
+        correctCount: item.correctCount,
+        wrongCount: item.wrongCount,
+        timeoutCount: item.timeoutCount,
+        score10: item.score10,
+        score: item.score10,
+        totalDurationSec: item.totalDurationSec,
+        tabSwitchCount: item.tabSwitchCount,
+        tabSwitches: item.tabSwitchCount,
+        submittedAt: item.submittedAt,
+        timestamp: item.submittedAt,
+        details: item.details || []
+      }));
+
+      const res = await fetch(JSONBIN_ENDPOINT, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Master-Key": JSONBIN_MASTER_KEY
+        },
+        body: JSON.stringify(cleanPayload)
+      });
+
+      if (!res.ok) {
+        throw new Error(`JSONBin PUT failed: ${res.status}`);
+      }
+      return true;
+    }
+
+    function loadLocalFallback() {
+      try {
+        const savedCfg = localStorage.getItem(LOCAL_ADMIN_CFG_KEY);
+        if (savedCfg) {
+          roomConfig = { ...roomConfig, ...JSON.parse(savedCfg) };
+        }
+        const savedRes = localStorage.getItem(LOCAL_RESULTS_KEY);
+        if (savedRes) {
+          const parsed = JSON.parse(savedRes);
+          if (Array.isArray(parsed)) {
+            allSubmissions = parsed.map((x, i) => normalizeSubmissionRecord(x, i)).filter(Boolean);
+          }
+        }
+      } catch (_) {}
+      updateLobbyConfigUI();
+      syncAdminConfigInputs();
+    }
+
+    async function initCloudSync() {
+      loadLocalFallback();
+      updateSyncStatus(true, "JSONBin • Đang kết nối...");
+      await fetchSubmissionsFromCloud(true);
+      if (isAdminAuthenticated) {
+        renderAdminDashboard();
+      }
+    }
+
+    async function persistRoomConfig() {
+      localStorage.setItem(LOCAL_ADMIN_CFG_KEY, JSON.stringify(roomConfig));
+      updateLobbyConfigUI();
+      if (firestoreReady && db) {
+        try {
+          const cfgDocRef = doc(db, "artifacts", appId, "public", "data", "settings", "roomConfig");
+          await setDoc(cfgDocRef, roomConfig, { merge: true });
+        } catch (_) {}
+      }
+    }
+
+    async function saveSubmission(record) {
+      const normalized = normalizeSubmissionRecord(record);
+      if (!normalized) return false;
+
+      // Lưu dự phòng cục bộ trước để đảm bảo không bao giờ mất dữ liệu
+      allSubmissions = mergeSubmissions([normalized], allSubmissions);
+      localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(allSubmissions));
+
+      try {
+        // Lấy bản mới nhất trên JSONBin trước khi PUT để tránh ghi đè mất bài của thí sinh khác
+        let latestCloud = [];
+        try {
+          const latestRes = await fetch(`${JSONBIN_ENDPOINT}/latest`, {
+            method: "GET",
+            headers: { "X-Master-Key": JSONBIN_MASTER_KEY }
+          });
+          if (latestRes.ok) {
+            const latestJson = await latestRes.json();
+            latestCloud = extractSubmissionsFromPayload(latestJson);
+          }
+        } catch (_) {}
+
+        const mergedToSave = mergeSubmissions([normalized], mergeSubmissions(latestCloud, allSubmissions));
+        await writeSubmissionsToCloud(mergedToSave);
+        allSubmissions = mergedToSave;
+        localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(allSubmissions));
+        updateSyncStatus(true, "JSONBin • Đã lưu điểm");
+        return true;
+      } catch (err) {
+        updateSyncStatus(false, "JSONBin • Lưu dự phòng");
+        return false;
+      }
+    }
+
+    async function deleteSingleSubmission(submissionId) {
+      const nextList = allSubmissions.filter((item) => item.id !== submissionId);
+      allSubmissions = nextList;
+      localStorage.setItem(LOCAL_RESULTS_KEY, JSON.stringify(allSubmissions));
+      try {
+        await writeSubmissionsToCloud(nextList);
+        showToast("Đã xóa bài làm khỏi JSONBin!", "success");
+      } catch (_) {
+        showToast("Đã xóa cục bộ, kiểm tra kết nối mạng để cập nhật JSONBin.", "warning");
+      }
+      renderAdminDashboard();
+    }
+
+    function updateLobbyConfigUI() {
+      const badge = document.getElementById("lobby-config-badge");
+      if (!badge) return;
+      const countTxt = roomConfig.defaultCount === "ALL" ? `${QUESTION_BANK.length} câu` : `${roomConfig.defaultCount} câu`;
+      const gradeTxt = roomConfig.gradeFilter === "ALL" ? "Tất cả Lớp 6–12" : roomConfig.gradeFilter;
+      badge.textContent = `Cấu hình hiện tại: ${countTxt} • ${gradeTxt}`;
+    }
+
+    function syncAdminConfigInputs() {
+      const cfgCount = document.getElementById("admin-cfg-count");
+      const cfgGrade = document.getElementById("admin-cfg-grade");
+      const cfgDiff = document.getElementById("admin-cfg-difficulty");
+      const bankCount = document.getElementById("admin-bank-count");
+
+      if (cfgCount) cfgCount.value = roomConfig.defaultCount;
+      if (cfgGrade) cfgGrade.value = roomConfig.gradeFilter;
+      if (cfgDiff) cfgDiff.value = roomConfig.difficultyMode;
+      if (bankCount) bankCount.textContent = `Ngân hàng hiện có: ${QUESTION_BANK.length} câu hỏi chuẩn (Vận dụng cao & Siêu bẫy HSG Lớp 6 – 12)`;
+    }
+
+    async function sha256Hex(plainText) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(plainText);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    // =========================================================================
+    // 5. ĐIỀU HƯỚNG MÀN HÌNH & CHẾ ĐỘ TRÌNH CHIẾU
+    // =========================================================================
+    function switchView(viewName) {
+      const views = ["lobby", "exam", "result", "admin"];
+      views.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (!el) return;
+        if (v === viewName) {
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function togglePresentationMode(forceState) {
+      const isCurrentlyOn = document.body.classList.contains("presentation-mode");
+      const nextState = typeof forceState === "boolean" ? forceState : !isCurrentlyOn;
+      document.body.classList.toggle("presentation-mode", nextState);
+      const examBar = document.getElementById("exam-presentation-bar");
+      if (examBar) {
+        if (nextState) {
+          examBar.classList.remove("hidden");
+          examBar.classList.add("flex");
+        } else {
+          examBar.classList.add("hidden");
+          examBar.classList.remove("flex");
+        }
+      }
+      if (nextState && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (!nextState && document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // =========================================================================
+    // 6. XÂY DỰNG ĐỀ THI, ĐẾM NGƯỢC 15 GIÂY & CHẤM ĐIỂM
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildExamQuestionSet(requestedCountSetting) {
+      let pool = [...QUESTION_BANK];
+
+      if (roomConfig.gradeFilter !== "ALL") {
+        const filteredByGrade = pool.filter((q) => q.grade === roomConfig.gradeFilter);
+        if (filteredByGrade.length > 0) pool = filteredByGrade;
+      }
+
+      if (roomConfig.difficultyMode === "HARD_ONLY") {
+        const hardPool = pool.filter((q) => q.difficulty === "Siêu bẫy HSG");
+        if (hardPool.length > 0) pool = hardPool;
+      }
+
+      if (roomConfig.difficultyMode === "ALL_ORDER") {
+        const rank = { "Vận dụng cao": 1, "Siêu bẫy HSG": 2 };
+        pool.sort((a, b) => (rank[a.difficulty] || 1) - (rank[b.difficulty] || 1));
+      } else {
+        pool = shuffleArray(pool);
+      }
+
+      const rawCount = requestedCountSetting === "DEFAULT" ? roomConfig.defaultCount : requestedCountSetting;
+      const limit = rawCount === "ALL" ? pool.length : Math.min(parseInt(rawCount, 10) || 30, pool.length);
+      const selected = pool.slice(0, limit);
+
+      // Tráo vị trí 4 phương án A, B, C, D ngẫu nhiên cho từng câu hỏi để chống học tủ vị trí
+      return selected.map((q) => {
+        const indexedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        const newCorrectIdx = shuffledOptions.findIndex((o) => o.isCorrect);
+        return {
+          ...q,
+          shuffledOptions: shuffledOptions.map((o) => o.text),
+          shuffledAnswer: newCorrectIdx
+        };
+      });
+    }
+
+    function startExam(studentName, studentClass, countSetting) {
+      const questions = buildExamQuestionSet(countSetting);
+      if (questions.length === 0) {
+        showToast("Không tìm thấy câu hỏi phù hợp cấu hình!", "danger");
+        return;
+      }
+
+      examState = {
+        studentName: studentName.trim(),
+        studentClass: studentClass.trim() || "Tự do",
+        questions,
+        currentIndex: 0,
+        answers: [],
+        timerInterval: null,
+        timeLeftMs: QUESTION_TIME_LIMIT_MS,
+        questionStartTime: Date.now(),
+        examStartTime: Date.now(),
+        isLocked: false,
+        tabSwitchCount: 0
+      };
+
+      document.getElementById("exam-student-display").textContent = `${examState.studentName} (${examState.studentClass})`;
+      switchView("exam");
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      clearInterval(examState.timerInterval);
+      examState.isLocked = false;
+      examState.timeLeftMs = QUESTION_TIME_LIMIT_MS;
+      examState.questionStartTime = Date.now();
+
+      const total = examState.questions.length;
+      const idx = examState.currentIndex;
+      const q = examState.questions[idx];
+
+      // Kích hoạt lại hiệu ứng lật thẻ câu hỏi
+      const card = document.getElementById("exam-question-card");
+      card.classList.remove("slide-flip-enter");
+      void card.offsetWidth;
+      card.classList.add("slide-flip-enter");
+
+      document.getElementById("exam-progress-text").textContent = `Câu ${idx + 1} / ${total}`;
+      document.getElementById("exam-grade-badge").textContent = q.grade;
+      document.getElementById("exam-diff-badge").textContent = q.difficulty;
+      document.getElementById("exam-topic-label").textContent = `Chuyên đề: ${q.topic}`;
+      document.getElementById("exam-question-text").textContent = `Câu ${idx + 1}: ${q.question}`;
+
+      const lockFeedback = document.getElementById("exam-lock-feedback");
+      lockFeedback.classList.add("hidden");
+
+      const optionsContainer = document.getElementById("exam-options-list");
+      optionsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.shuffledOptions.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.optIndex = String(optIdx);
+        btn.className =
+          "group w-full text-left rounded-2xl border-2 border-amber-300/90 bg-white/95 hover:bg-amber-50 hover:border-vermilion-600 p-4 sm:p-5 flex items-start gap-3.5 transition-all shadow-xs hover:shadow-md cursor-pointer";
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-parchment-200 group-hover:bg-vermilion-700 group-hover:text-amber-100 text-vermilion-900 font-black text-sm flex items-center justify-center shrink-0 transition">
+            ${letters[optIdx]}
+          </span>
+          <span class="text-sm sm:text-base font-semibold text-parchment-900 leading-relaxed pt-0.5">
+            ${optText}
+          </span>
+        `;
+        btn.addEventListener("click", () => handleSelectAnswer(optIdx));
+        optionsContainer.appendChild(btn);
+      });
+
+      updateTimerVisuals(QUESTION_TIME_LIMIT_MS);
+      examState.timerInterval = setInterval(() => {
+        const elapsed = Date.now() - examState.questionStartTime;
+        const remaining = Math.max(0, QUESTION_TIME_LIMIT_MS - elapsed);
+        examState.timeLeftMs = remaining;
+        updateTimerVisuals(remaining);
+
+        if (remaining <= 0) {
+          clearInterval(examState.timerInterval);
+          handleQuestionTimeout();
+        }
+      }, 80);
+    }
+
+    function updateTimerVisuals(remainingMs) {
+      const seconds = Math.ceil(remainingMs / 1000);
+      const secEl = document.getElementById("timer-seconds-text");
+      const ringEl = document.getElementById("timer-ring-progress");
+      const barEl = document.getElementById("timer-linear-bar");
+      const widgetEl = document.getElementById("timer-widget");
+      const hintEl = document.getElementById("timer-status-hint");
+
+      const ratio = Math.max(0, remainingMs / QUESTION_TIME_LIMIT_MS);
+      if (secEl) secEl.textContent = String(seconds);
+      if (ringEl) {
+        ringEl.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
+        ringEl.style.stroke = seconds <= 5 ? "#dc2626" : "#a62c1c";
+      }
+      if (barEl) {
+        barEl.style.width = `${ratio * 100}%`;
+      }
+      if (widgetEl && hintEl) {
+        if (seconds <= 5 && remainingMs > 0) {
+          widgetEl.classList.add("timer-urgent", "border-red-600");
+          hintEl.textContent = "Sắp hết giờ!";
+        } else {
+          widgetEl.classList.remove("timer-urgent", "border-red-600");
+          hintEl.textContent = "Tự chuyển khi hết giờ";
+        }
+      }
+    }
+
+    function handleSelectAnswer(selectedIdx) {
+      if (examState.isLocked) return;
+      examState.isLocked = true;
+      clearInterval(examState.timerInterval);
+      playTone(620, 0.09, "triangle");
+
+      const q = examState.questions[examState.currentIndex];
+      const spentSec = Number(((Date.now() - examState.questionStartTime) / 1000).toFixed(1));
+      const isCorrect = selectedIdx === q.shuffledAnswer;
+
+      // Tô sáng phương án đã chọn (không lộ đáp án đúng/sai)
+      const buttons = document.querySelectorAll("#exam-options-list button");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:bg-amber-50", "hover:border-vermilion-600");
+        if (idx === selectedIdx) {
+          btn.classList.add("border-vermilion-800", "bg-amber-100", "ring-2", "ring-vermilion-600/30");
+        } else {
+          btn.classList.add("opacity-60");
+        }
+      });
+
+      const lockFeedback = document.getElementById("exam-lock-feedback");
+      lockFeedback.textContent = "Đã ghi nhận phương án của bạn! Đang chuyển sang câu tiếp theo...";
+      lockFeedback.classList.remove("hidden");
+
+      examState.answers.push({
+        questionId: q.id,
+        grade: q.grade,
+        topic: q.topic,
+        question: q.question,
+        options: q.shuffledOptions,
+        correctIndex: q.shuffledAnswer,
+        selectedIndex: selectedIdx,
+        isCorrect,
+        isTimeout: false,
+        spentSec,
+        explanation: q.explanation
+      });
+
+      setTimeout(() => {
+        advanceToNextQuestion();
+      }, 520);
+    }
+
+    function handleQuestionTimeout() {
+      if (examState.isLocked) return;
+      examState.isLocked = true;
+      playTone(260, 0.16, "sawtooth");
+
+      const q = examState.questions[examState.currentIndex];
+      const buttons = document.querySelectorAll("#exam-options-list button");
+      buttons.forEach((btn) => {
+        btn.disabled = true;
+        btn.classList.add("opacity-55");
+      });
+
+      const lockFeedback = document.getElementById("exam-lock-feedback");
+      lockFeedback.textContent = "Hết 15 giây! Câu hỏi này được tính 0 điểm, đang chuyển câu tiếp theo...";
+      lockFeedback.classList.remove("hidden");
+
+      examState.answers.push({
+        questionId: q.id,
+        grade: q.grade,
+        topic: q.topic,
+        question: q.question,
+        options: q.shuffledOptions,
+        correctIndex: q.shuffledAnswer,
+        selectedIndex: -1,
+        isCorrect: false,
+        isTimeout: true,
+        spentSec: 15.0,
+        explanation: q.explanation
+      });
+
+      setTimeout(() => {
+        advanceToNextQuestion();
+      }, 650);
+    }
+
+    function advanceToNextQuestion() {
+      if (examState.currentIndex + 1 < examState.questions.length) {
+        examState.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        finishExam();
+      }
+    }
+
+    async function finishExam() {
+      clearInterval(examState.timerInterval);
+      if (document.body.classList.contains("presentation-mode")) {
+        togglePresentationMode(false);
+      }
+
+      const total = examState.questions.length;
+      const correctCount = examState.answers.filter((a) => a.isCorrect).length;
+      const timeoutCount = examState.answers.filter((a) => a.isTimeout).length;
+      const wrongCount = total - correctCount - timeoutCount;
+      const score10 = Number(((correctCount / total) * 10).toFixed(2));
+      const totalDurationSec = Math.max(1, Math.round((Date.now() - examState.examStartTime) / 1000));
+
+      const submissionRecord = {
+        id: `sub_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        studentName: examState.studentName,
+        studentClass: examState.studentClass,
+        totalQuestions: total,
+        correctCount,
+        wrongCount,
+        timeoutCount,
+        score10,
+        totalDurationSec,
+        tabSwitchCount: examState.tabSwitchCount,
+        submittedAt: new Date().toISOString(),
+        details: examState.answers
+      };
+
+      await saveSubmission(submissionRecord);
+
+      document.getElementById("res-student-subtitle").textContent = `Thí sinh: ${submissionRecord.studentName} • Lớp: ${submissionRecord.studentClass}`;
+      document.getElementById("res-score-10").textContent = submissionRecord.score10.toFixed(2);
+      document.getElementById("res-correct-count").textContent = String(submissionRecord.correctCount);
+      document.getElementById("res-wrong-count").textContent = String(submissionRecord.wrongCount);
+      document.getElementById("res-timeout-count").textContent = String(submissionRecord.timeoutCount);
+      document.getElementById("res-duration").textContent = `${submissionRecord.totalDurationSec} giây (${total} câu)`;
+
+      playTone(780, 0.18, "sine");
+      switchView("result");
+      showToast("Đã gửi kết quả bài làm lên JSONBin cho Admin!", "success");
+    }
+
+    // =========================================================================
+    // 7. BẢNG ĐIỀU KHIỂN ADMIN & SOI CHI TIẾT BÀI LÀM
+    // =========================================================================
+    async function openAdminLoginModal() {
+      if (isAdminAuthenticated) {
+        switchView("admin");
+        await fetchSubmissionsFromCloud(true);
+        renderAdminDashboard();
+        return;
+      }
+      const modal = document.getElementById("modal-admin-login");
+      const input = document.getElementById("input-admin-password");
+      input.value = "";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById("modal-admin-login");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderAdminDashboard() {
+      const searchVal = (document.getElementById("admin-search-student")?.value || "").trim().toLowerCase();
+      const sortMode = document.getElementById("admin-sort-select")?.value || "SCORE_DESC";
+
+      let list = [...allSubmissions];
+      if (searchVal) {
+        list = list.filter(
+          (item) =>
+            (item.studentName || "").toLowerCase().includes(searchVal) ||
+            (item.studentClass || "").toLowerCase().includes(searchVal)
+        );
+      }
+
+      if (sortMode === "SCORE_DESC") {
+        list.sort((a, b) => b.score10 - a.score10 || a.totalDurationSec - b.totalDurationSec);
+      } else {
+        list.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
+      }
+
+      document.getElementById("admin-total-submissions").textContent = String(list.length);
+
+      // Render Top 3 Podium
+      const podiumEl = document.getElementById("admin-podium");
+      const rankedByScore = [...allSubmissions].sort(
+        (a, b) => b.score10 - a.score10 || a.totalDurationSec - b.totalDurationSec
+      );
+      const medals = [
+        { title: "TRẠNG NGUYÊN (HẠNG 1)", icon: "🥇", border: "border-amber-500 bg-amber-50/95" },
+        { title: "BẢNG NHÃN (HẠNG 2)", icon: "🥈", border: "border-slate-400 bg-white/95" },
+        { title: "THÁM HOA (HẠNG 3)", icon: "🥉", border: "border-orange-400 bg-orange-50/90" }
+      ];
+      podiumEl.innerHTML = medals
+        .map((m, idx) => {
+          const st = rankedByScore[idx];
+          if (!st) {
+            return `
+              <div class="rounded-2xl border-2 border-dashed border-amber-300 bg-white/60 p-4 text-center">
+                <div class="text-xs font-extrabold text-parchment-700">${m.icon} ${m.title}</div>
+                <div class="text-sm font-bold text-parchment-700/60 mt-2">Chưa có thí sinh</div>
+              </div>
+            `;
+          }
+          return `
+            <div class="rounded-2xl border-2 ${m.border} p-4 shadow-sm flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-vermilion-800">${m.icon} ${m.title}</div>
+                <div class="text-base font-extrabold text-parchment-900 mt-0.5">${st.studentName}</div>
+                <div class="text-xs font-semibold text-parchment-700">Lớp: ${st.studentClass} • ${st.totalDurationSec}s</div>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl font-black text-vermilion-700">${Number(st.score10).toFixed(2)}</div>
+                <div class="text-[11px] font-bold text-emerald-700">${st.correctCount}/${st.totalQuestions} câu</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Render Bảng chi tiết
+      const tbody = document.getElementById("admin-results-tbody");
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-8 text-center text-parchment-700 font-semibold">
+              Chưa có dữ liệu thí sinh nộp bài. Hãy chia sẻ màn hình hoặc đường dẫn để thí sinh vào làm bài!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list
+        .map((sub, idx) => {
+          const timeStr = sub.submittedAt
+            ? new Date(sub.submittedAt).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+            : "--:--";
+          const tabWarn = sub.tabSwitchCount > 0
+            ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-extrabold" title="Số lần rời khỏi tab thi">⚠ Rời tab ${sub.tabSwitchCount}x</span>`
+            : "";
+
+          return `
+            <tr class="hover:bg-amber-50/80 transition">
+              <td class="py-3 px-3 font-black text-vermilion-900">#${idx + 1}</td>
+              <td class="py-3 px-3 font-bold text-parchment-900">${sub.studentName}${tabWarn}</td>
+              <td class="py-3 px-3 font-semibold text-parchment-800">${sub.studentClass}</td>
+              <td class="py-3 px-3 font-black text-vermilion-700 text-sm">${Number(sub.score10).toFixed(2)}</td>
+              <td class="py-3 px-3 font-bold text-emerald-700">${sub.correctCount} / ${sub.totalQuestions}</td>
+              <td class="py-3 px-3 font-semibold text-amber-800">${sub.timeoutCount} câu</td>
+              <td class="py-3 px-3 font-semibold text-parchment-800">${sub.totalDurationSec}s</td>
+              <td class="py-3 px-3 text-xs text-parchment-700">${timeStr}</td>
+              <td class="py-3 px-3 text-right whitespace-nowrap space-x-1">
+                <button type="button" data-sub-id="${sub.id}" class="btn-inspect-sub px-3 py-1.5 rounded-xl text-xs font-extrabold bg-vermilion-800 hover:bg-vermilion-700 text-amber-100 cursor-pointer">
+                  Soi bài làm
+                </button>
+                <button type="button" data-del-id="${sub.id}" class="btn-delete-sub px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 cursor-pointer" title="Xóa bài làm này">
+                  Xóa
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".btn-inspect-sub").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.subId;
+          const record = allSubmissions.find((s) => s.id === targetId);
+          if (record) openSubmissionDetailModal(record);
+        });
+      });
+
+      document.querySelectorAll(".btn-delete-sub").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetId = btn.dataset.delId;
+          const target = allSubmissions.find((s) => s.id === targetId);
+          const ok = await customConfirm(
+            "Xóa bài làm thí sinh?",
+            `Bạn có chắc muốn xóa bài làm của "${target ? target.studentName : "thí sinh này"}" trên hệ thống?`
+          );
+          if (ok) {
+            await deleteSingleSubmission(targetId);
+          }
+        });
+      });
+    }
+
+    function openSubmissionDetailModal(record) {
+      const modal = document.getElementById("modal-submission-detail");
+      document.getElementById("detail-modal-title").textContent = `Chi Tiết Bài Làm: ${record.studentName} (${record.studentClass})`;
+      document.getElementById("detail-modal-meta").textContent =
+        `Điểm: ${Number(record.score10).toFixed(2)}/10 • Đúng: ${record.correctCount}/${record.totalQuestions} • Hết giờ: ${record.timeoutCount} • Tổng thời gian: ${record.totalDurationSec}s`;
+
+      const body = document.getElementById("detail-modal-body");
+      const letters = ["A", "B", "C", "D"];
+
+      if (!record.details || record.details.length === 0) {
+        body.innerHTML = `<p class="text-sm text-parchment-800">Không có dữ liệu chi tiết từng câu hỏi cho lượt nộp này.</p>`;
+      } else {
+        body.innerHTML = record.details
+          .map((d, idx) => {
+            const statusBadge = d.isCorrect
+              ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">✓ Đúng (${d.spentSec}s)</span>`
+              : d.isTimeout
+              ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">⏱ Hết 15s (0đ)</span>`
+              : `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-900 border border-rose-300">✕ Sai bẫy (${d.spentSec}s)</span>`;
+
+            const optsHtml = (d.options || [])
+              .map((opt, oIdx) => {
+                const isRight = oIdx === d.correctIndex;
+                const isChosen = oIdx === d.selectedIndex;
+                let cls = "border-amber-200 bg-white text-parchment-800";
+                let tag = "";
+                if (isRight) {
+                  cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                  tag = " [Đáp án chuẩn]";
+                } else if (isChosen && !isRight) {
+                  cls = "border-rose-500 bg-rose-50 text-rose-950 font-bold";
+                  tag = " [Thí sinh chọn]";
+                }
+                return `<div class="rounded-xl border px-3 py-2 text-xs ${cls}"><strong>${letters[oIdx]}.</strong> ${opt}${tag}</div>`;
+              })
+              .join("");
+
+            return `
+              <div class="rounded-2xl border border-amber-300 bg-white/95 p-4 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-vermilion-900">Câu ${idx + 1} • ${d.grade} • ${d.topic}</span>
+                  ${statusBadge}
+                </div>
+                <p class="text-sm font-bold text-parchment-900">${d.question}</p>
+                <div class="grid grid-cols-1 gap-1.5">${optsHtml}</div>
+                <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-xs text-parchment-900">
+                  <strong>Phân tích bẫy HSG:</strong> ${d.explanation || "Kiến thức chuẩn chương trình Lịch sử."}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function exportResultsToCSV() {
+      if (allSubmissions.length === 0) {
+        showToast("Chưa có dữ liệu thí sinh để xuất file!", "warning");
+        return;
+      }
+      const headers = ["Hang", "Ho va ten", "Lop", "Diem (thang 10)", "So cau dung", "Tong so cau", "So cau het gio", "Thoi gian lam (giay)", "So lan roi tab", "Thoi diem nop"];
+      const sorted = [...allSubmissions].sort((a, b) => b.score10 - a.score10 || a.totalDurationSec - b.totalDurationSec);
+      const rows = sorted.map((s, idx) => [
+        idx + 1,
+        `"${(s.studentName || "").replace(/"/g, '""')}"`,
+        `"${(s.studentClass || "").replace(/"/g, '""')}"`,
+        Number(s.score10).toFixed(2),
+        s.correctCount,
+        s.totalQuestions,
+        s.timeoutCount,
+        s.totalDurationSec,
+        s.tabSwitchCount || 0,
+        `"${s.submittedAt || ""}"`
+      ]);
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `KetQua_DauTruongSuHoc_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Đã xuất bảng điểm ra file CSV thành công!", "success");
+    }
+
+    // =========================================================================
+    // 8. GẮN SỰ KIỆN TƯƠNG TÁC & CHỐNG GIAN LẬN CHUYỂN TAB
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      initGoldDustParticles();
+      initCloudSync();
+
+      // Nộp form ghi danh vào phòng thi
+      document.getElementById("student-entry-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("input-student-name").value.trim();
+        const cls = document.getElementById("input-student-class").value.trim();
+        const countSetting = document.getElementById("select-student-count").value;
+
+        if (!name) {
+          showToast("Vui lòng nhập họ và tên thí sinh trước khi thi!", "warning");
+          return;
+        }
+        startExam(name, cls, countSetting);
+      });
+
+      // Nút trình chiếu
+      document.getElementById("btn-presentation").addEventListener("click", () => togglePresentationMode());
+      document.getElementById("btn-exit-presentation-exam").addEventListener("click", () => togglePresentationMode(false));
+
+      // Khu vực Admin
+      document.getElementById("btn-open-admin-login").addEventListener("click", openAdminLoginModal);
+      document.getElementById("btn-close-admin-login").addEventListener("click", closeAdminLoginModal);
+      document.getElementById("btn-cancel-admin-login").addEventListener("click", closeAdminLoginModal);
+
+      document.getElementById("form-admin-login").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const passInput = document.getElementById("input-admin-password").value;
+        const isValid = await verifyAdminKey(passInput);
+        if (isValid) {
+          isAdminAuthenticated = true;
+          closeAdminLoginModal();
+          switchView("admin");
+          await fetchSubmissionsFromCloud(true);
+          renderAdminDashboard();
+          showToast("Xác thực Admin thành công!", "success");
+        } else {
+          showToast("Mật khẩu không chính xác!", "warning");
+        }
+      });
+
+      document.getElementById("btn-refresh-results").addEventListener("click", async () => {
+        await fetchSubmissionsFromCloud(false);
+        renderAdminDashboard();
+      });
+
+      document.getElementById("btn-admin-exit").addEventListener("click", () => {
+        switchView("lobby");
+      });
+
+      document.getElementById("btn-save-admin-cfg").addEventListener("click", async () => {
+        roomConfig.defaultCount = document.getElementById("admin-cfg-count").value;
+        roomConfig.gradeFilter = document.getElementById("admin-cfg-grade").value;
+        roomConfig.difficultyMode = document.getElementById("admin-cfg-difficulty").value;
+        await persistRoomConfig();
+        showToast("Đã cập nhật cấu hình phòng thi cho toàn bộ thí sinh!", "success");
+      });
+
+      document.getElementById("btn-clear-all-results").addEventListener("click", async () => {
+        const ok = await customConfirm(
+          "Xóa toàn bộ dữ liệu kết quả thi?",
+          "Thao tác này sẽ xóa sạch bảng xếp hạng và lịch sử làm bài của tất cả thí sinh hiện tại. Bạn có chắc chắn muốn tiếp tục?"
+        );
+        if (!ok) return;
+
+        allSubmissions = [];
+        localStorage.removeItem(LOCAL_RESULTS_KEY);
+        try {
+          await writeSubmissionsToCloud([]);
+        } catch (_) {}
+        renderAdminDashboard();
+        showToast("Đã xóa toàn bộ dữ liệu bài thi cũ!", "info");
+      });
+
+      document.getElementById("btn-export-csv").addEventListener("click", exportResultsToCSV);
+      document.getElementById("admin-search-student").addEventListener("input", renderAdminDashboard);
+      document.getElementById("admin-sort-select").addEventListener("change", renderAdminDashboard);
+
+      document.getElementById("btn-close-detail-modal").addEventListener("click", () => {
+        const modal = document.getElementById("modal-submission-detail");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+
+      document.getElementById("btn-back-lobby").addEventListener("click", () => {
+        document.getElementById("input-student-name").value = "";
+        switchView("lobby");
+      });
+
+      document.getElementById("btn-result-to-admin").addEventListener("click", openAdminLoginModal);
+
+      // Hỗ trợ phím tắt 1-4 / A-D trong khi làm bài
+      document.addEventListener("keydown", (e) => {
+        const examVisible = !document.getElementById("view-exam").classList.contains("hidden");
+        if (!examVisible || examState.isLocked) return;
+        const key = e.key.toUpperCase();
+        const map = { "1": 0, "A": 0, "2": 1, "B": 1, "3": 2, "C": 2, "4": 3, "D": 3 };
+        if (key in map) {
+          handleSelectAnswer(map[key]);
+        }
+      });
+
+      // Ghi nhận nếu thí sinh rời khỏi tab trình duyệt trong lúc đang làm bài
+      document.addEventListener("visibilitychange", () => {
+        const examVisible = !document.getElementById("view-exam").classList.contains("hidden");
+        if (document.hidden && examVisible) {
+          examState.tabSwitchCount += 1;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
